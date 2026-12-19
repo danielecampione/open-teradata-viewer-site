@@ -1,0 +1,1865 @@
+0.4a (02/12/2026)
+    - Added Hungarian (hu) language support to the UI internationalization.
+    - The editor now has tabs. Each one holds a document: a dedicated class
+      groups its text area, scroll pane, source tree and auto-completion, and
+      the document has its own file, text, syntax, query and results, and the
+      table showing them, instead of one set shared by the whole application.
+      The results shown below the editor are the ones of the current tab. The
+      settings of the editor (theme, font size, line wrapping, line numbers,
+      auto-completion options, spell checking, ...) are applied to all the
+      tabs instead of only the current one, so a new tab starts with the same
+      settings as the others. A new tab is opened from the File menu or with
+      Ctrl+N, and closed with its close button, the middle mouse button, the
+      File menu or Ctrl+W (a tab with some text asks for confirmation first).
+      The tabs cannot be changed while an action, like a query, is being
+      executed.
+    - Disconnecting from the database now releases the results of all the
+      tabs.
+    - Files are now opened in a tab of their own, or in the empty tab that is
+      shown, and a file that is already open is not opened twice: its tab is
+      shown.
+    - The tab of a document whose text has been changed is marked with an
+      asterisk, and closing it asks whether to save the changes. Saving the
+      whole text of a tab makes it the document of that file.
+    - The occurrences marked by a search ("Mark All") now follow the tab that
+      is shown: they are removed from the tab that has been left and marked in
+      the new one.
+    - The text of a file that has just been opened cannot be undone anymore,
+      so that undoing does not empty its tab.
+    - Closing the application now asks, for each tab whose text has been
+      changed, whether to save it, and the application stays open if the user
+      gives up.
+    - The tabs have a menu with the commands to close the tab, the other tabs
+      and all the tabs. The File menu has the commands to close all the tabs
+      (Ctrl+Shift+W) and to show the next (Ctrl+PageDown) and the previous
+      (Ctrl+PageUp) tab, which work also when the focus is in the editor.
+    - The tabs can be dragged with the mouse to change their order.
+    - A file that is opened is now highlighted according to its extension
+      (Java, JavaScript, XML, HTML, Python, PowerShell, VHDL, ...) instead of
+      always as SQL. The file types known by RSyntaxTextArea are recognized,
+      plus PowerShell (.ps1, .psm1, .psd1) and VHDL (.vhd, .vhdl).
+      Files that are not recognized (e.g. .txt) are not highlighted.
+      The "View as (highlighting file type)" menu shows the style chosen
+      and the source tree is shown for Java, JavaScript and XML files.
+    - The twenty-four interface strings added with the tabs, the command
+      line, the file encoding and the line ending (the tab commands of the
+      File menu, the tab labels, tooltips and confirmation, the question asked
+      when the file of a tab has been modified, the message about a file that
+      does not exist, the commands "Save file as...", "Export as HTML with
+      syntax highlighting..." and "Default encoding of new files...", the
+      encoding labels and window title, the messages about a file that cannot
+      be read or a text that cannot be saved in the chosen encoding, the title
+      of the "EOL Conversion" submenu of the Edit menu and the line ending
+      label shown in the tooltip of a tab) are now translated into the 20
+      languages that did not have them. The "Save file" command no longer ends
+      with an ellipsis in those languages either.
+    - When the application writes a file that is open in a tab, whether by
+      saving the text of another tab, by saving only a selection, by an export
+      (text, XML, PDF, Excel and LOB) or by saving a diagram of the Graphic
+      Viewer, that tab no longer keeps the old text unnoticed: when it is
+      shown (at once, if it is the tab already shown), it asks whether to
+      reload the content of the file (the changes made to that tab are lost if
+      it is reloaded). If the answer is no, the text is kept and the tab is
+      marked as changed.
+    - Fixed some defects in the saving of text. When only the selected text
+      is saved in the file that the tab shown holds, that tab now asks whether
+      to reload the content of the file, like the other tabs do, instead of
+      staying as it was as if the file had not been written. The exports
+      (text, XML and LOB) saved with a name ending in .htm or .html are now
+      written as they are instead of being replaced by the text of the tab
+      shown, as a web page. Saving the changes of a tab that is being closed
+      (the answer "Yes" to the question about saving them) no longer fails
+      with an error when the file is chosen.
+    - A file that another program has changed no longer leaves its tab with
+      the old text unnoticed: when a tab is shown, and when the window is
+      activated again (for instance when the user comes back from the other
+      program), the application checks the files of the tabs in the
+      background (so that a slow or unreachable network drive does not freeze
+      it) and, if the content of a file is different, asks whether to reload
+      it, like it does when the file is written by the application itself: at
+      once for the tab that is shown, and for any other tab when it is shown.
+      A file that has only been touched (same content, other date), that has
+      been deleted or that cannot be read is ignored.
+    - Saving a tab that has a file now writes the text directly to that file
+      instead of always asking for one, and the tab is no longer marked as
+      changed afterwards. A file is still asked for when the tab has no file
+      yet or when some text is selected (only the selected text is saved
+      then). Saving the changes of a tab that is being closed (the answer
+      "Yes") follows the same rule. Added the "Save file as..." command to
+      the File menu: it always asks for the file where the text is saved
+      (only the selected text, if there is some) and, when the whole text is
+      saved, that file becomes the one of the tab. Ctrl+S now saves the tab;
+      the "SELECT * FROM" command, which had that shortcut, no longer has one
+      and is available from the Schema Browser menu.
+    - Files are no longer assumed to be in UTF-8. The encoding of a file that
+      is opened is the one of its byte order mark (BOM), if it has one;
+      otherwise UTF-8, if the file is valid UTF-8; otherwise the one of the
+      system, or ISO-8859-1 if that does not suit either. The "Open" dialog
+      has an Encoding list, which starts with "Automatic" (the rules above)
+      and can be used to read the file in the chosen encoding instead (a BOM
+      still decides): a file that is not valid in it is not opened and the
+      user is told so, instead of having some characters replaced. So a file
+      is read without losing anything and written back with the same bytes,
+      BOM included, instead of having its accented letters replaced. The tab
+      remembers the encoding and Save writes the text in it; text that cannot
+      be represented in it is not saved (no question marks are written in its
+      place). "Save file as..." has an Encoding list that suggests the one of
+      the tab, and the chosen one becomes the one of the tab.
+    - Saving a tab in a file ("Save file as...", or Save when the tab has no
+      file yet) now changes the syntax highlighting too, as when a file is
+      opened: the text is highlighted according to the name of the new file
+      (e.g. a tab saved as Query.java is highlighted as Java). The style
+      chosen by the user is kept when the new name is of the same kind as
+      the previous one, e.g. when the tab is saved again under the same name
+      to change its encoding. The spell checking marks of a tab are also
+      checked again whenever its syntax style changes, including from the
+      "View as (highlighting file type)" menu, instead of keeping the ones
+      of the previous style until the text is edited.
+    - A file whose name has no extension (for example "deploy" or "index") is
+      now highlighted according to its first line when that line tells what
+      the file is: a #! line that names the interpreter of a shell, Perl, PHP,
+      Python, Ruby or Lua script (the version of the interpreter, as in
+      python3, is ignored), an XML declaration or an HTML DOCTYPE, in upper or
+      lower case. Files saved on Windows are recognized too. The first line is
+      also looked at when a tab is saved in such a file ("Save file as...", or
+      Save when the tab has no file yet), provided that the name is of a
+      different kind from that of the file the tab had: a new tab that starts
+      with a #! line and is saved as "deploy" is highlighted as a shell
+      script, whereas a tab saved again under a name of the same kind keeps
+      its style. The name of a file with an extension always decides, so a
+      .txt file is never examined.
+    - The File menu has a new command, "Default encoding of new files...",
+      that lets the user choose the encoding that new files are saved in. It
+      is UTF-8 until the user changes it, it is kept in the configuration
+      file, it is suggested by "Save file as..." for a tab that has no file,
+      and it is taken at once by the tabs that are still empty. A file that
+      is opened keeps its own encoding. "UTF-8 with BOM" is a choice of its
+      own, next to "UTF-8", both in this command and in the Encoding list of
+      "Save file as...": the BOM of a UTF-8 file can now be added or removed
+      when a tab is saved in a file, instead of being kept only when the
+      encoding was not changed.
+    - The File menu has a new command, "Export as HTML with syntax
+      highlighting...", that saves the text of the tab (only the selected
+      text, if there is some) as a web page that shows it with the colors and
+      the font styles of its syntax highlighting. The page is written in the
+      file chosen by the user whatever its name is, so it can also have a name
+      that does not end in .htm or .html, and it is in UTF-8, so no encoding
+      is asked for. The text of the tab is not changed by the export and the
+      tab does not become the one of that file; if the file is open in a tab,
+      that tab asks whether to reload its content. The web page is made only
+      by this command: saving a file whose name ends in .htm or .html with
+      Save or "Save file as..." no longer builds a page, but writes the text
+      as it is, in the encoding chosen by the user, as for any other file,
+      and the tab becomes the one of that file.
+    - Fixed the web pages made from the text of a tab: they now have the
+      background color of the editor, so that the text highlighted with a dark
+      theme can be read instead of being light text on a white page.
+    - Text files are now handled as Notepad++ does on Windows. Line endings:
+      the line ending of a file (CR LF, LF or CR, the one of its first line
+      break) is kept when the file is saved, so adding text at the end of a
+      line of a file written on Windows no longer leaves a stray carriage
+      return in the middle of the line; a file that has no line break, and a
+      new file, get the line ending of the system (CR LF on Windows); a file
+      whose lines end in different ways is saved with the line ending of its
+      first line. The Edit menu has a new submenu, "EOL Conversion", that
+      changes the line ending of the text of the tab to Windows (CR LF), Unix
+      (LF) or Macintosh (CR), the current one being marked: it is the line
+      ending the file is written with when the tab is saved, and the tab is
+      marked as modified if its text has more than one line. Encoding: a file
+      that has no byte order mark and is not valid UTF-8 is read in the ANSI
+      code page of Windows (Windows-1252 in Western Europe) instead of the
+      default encoding of Java, which is UTF-8 when the application is started
+      with Gradle or with Java 18 and later: the euro sign, the curly quotes
+      and the dashes of such a file are no longer shown as control characters.
+      On the other systems nothing changes.
+    - The tool tip of a tab now also tells the encoding of its document
+      ("UTF-8 with BOM" when it has a BOM) and its line ending (Windows
+      (CR LF), Unix (LF) or Macintosh (CR)), below the path of the file. It
+      is shown for a tab that has no file too, and it is kept up to date when
+      a file is opened or loaded again, when the line ending is converted
+      and when the encoding changes.
+    - UTF-16LE is now a choice with and without a byte order mark (BOM), as
+      UTF-8 is: "UTF-16LE without BOM" is in the Encoding list of "Save file
+      as..." and in "Default encoding of new files...", right after
+      "UTF-16LE", which has the BOM, and it is what the tool tip of a tab
+      tells for such a file. A file in UTF-16LE that has no BOM is now saved
+      without one instead of getting one, and it is recognized when it is
+      opened, as Notepad++ does, instead of being shown with a NUL character
+      after each letter: the file must have an even number of bytes, start
+      with a character of the Latin-1 range and hold only text (no control
+      characters other than the tab, the line feed, the carriage return and
+      the form feed) whose characters are for the most part in a few small
+      ranges of Unicode, as it is for the alphabetic scripts, so a text that
+      is mostly in Chinese, Japanese or Korean is not recognized. The encoding
+      chosen in the Encoding list of the Open dialog is never replaced,
+      whereas a tab that is loaded again takes the encoding of the file if it
+      has become one of these files.
+    - Files can now be given on the command line: each one is opened in a tab
+      of the editor, the first one being shown, and a file that does not
+      exist is reported in the console without stopping the others. The -h
+      and --help options print the usage statement, which is also printed
+      when an option is not known.
+    - The confirmation asked before opening a very large file is now shown
+      on the event thread.
+    - Fixed the obsolete Substance entries (the Radiance Look and Feels have
+      replaced them) being left in open_teradata_viewer_lookandfeels.xml: the
+      Look and Feels that are no longer shipped (Substance and Kunststoff) are
+      now removed from the file every time the application starts, even when
+      the file is already up to date, and are never offered in the menu. If
+      one of them was saved as the Look and Feel to start with, the default
+      one is used instead.
+    - The "View as (highlighting file type)" menu now uses up to 90% of the
+      usable screen height instead of showing only 10 rows at a time.
+    - Fixed a possible NullPointerException in the label that shows the
+      position of the caret.
+    - Fixed the German title of the "Add to favorites" dialog, in which the
+      word "Favoriten" started with a lowercase letter.
+
+0.39c (11/10/2026)
+    - Added Slovak (sk) language support to the UI internationalization.
+    - The Look and Feel menu now uses up to 90% of the usable screen height
+      instead of showing only 10 rows at a time.
+    - Fixed four wrongly accented words ("é" instead of "è") in the Italian
+      translation.
+    - Upgraded rsyntaxtextarea library 3.6.2 -> 3.6.3
+
+0.39b (10/10/2026)
+    - Added PowerShell syntax highlighting.
+    - Added Icelandic (is) language support to the UI internationalization.
+    - Fixed the elapsed time shown by the waiting dialog, which ran the number
+      and its unit together (e.g. "5minutes" instead of "5 minutes").
+    - Added the Office 2003, Office XP and Visual Studio 2005 Look and Feels
+      (OfficeLnFs), offered on Windows only.
+    - On Windows, the Visual Studio 2005 Look and Feel is now the default one
+      when no Look and Feel has been chosen yet.
+    - The Radiance Look and Feels (33 skins) are now available out of the
+      box: their libraries are bundled with the application and their
+      entries are added automatically, so there are no jar files to copy and
+      no XML entries to write by hand.
+    - Removed the Kunststoff Look and Feel.
+    - The new Look and Feels (Office and Radiance) are added once to an
+      existing open_teradata_viewer_lookandfeels.xml, and the removed
+      Kunststoff entry is dropped from it. Entries the user has removed are
+      never restored.
+    - Fixed the default list of third-party Look and Feels being read wrongly
+      on Windows, which left a fresh installation without any of them.
+    - The editor now starts with the Visual Studio theme.
+    - Made the real-desktop splash screen test more robust: the splash screen
+      is kept on top and the screen is polled for the repaint instead of being
+      sampled only once.
+    - Upgraded rsyntaxtextarea library 3.6.1 -> 3.6.2
+
+0.39a (30/09/2026)
+    - Groovy (groovy and groovy-jsr223, version 3.0.25) is now resolved from
+      Maven Central by Gradle, like the other dependencies, instead of being
+      two jars kept in the project root and loaded at runtime. Groovy macros
+      no longer need any jar placed next to the application.
+    - Upgraded rsyntaxtextarea library 3.6.0 -> 3.6.1
+
+0.38c (29/09/2026)
+    - Added VHDL syntax highlighting.
+    - Migrated the build system from a plain Eclipse project (no build
+      tool, jars manually placed under lib/) to Gradle 8.14.5. All
+      dependencies formerly vendored as local jars are now resolved from
+      Maven Central (see build.gradle for the one exception and why).
+    - Added RUN-WINDOWS.bat, RUN-TEST-WINDOWS.bat, RUN-GRAPHIC-TEST-WINDOWS.bat
+      and COMPILE-WINDOWS.bat: the project can now be built, run and
+      tested end to end from the command line, without any IDE.
+    - Added a first Robot-driven graphical test (OtvSplashScreenRobotTest),
+      run through the dedicated "robotGuiTest" Gradle task.
+    - Switched the reference development environment from Eclipse to
+      IntelliJ IDEA, which resolves the project's dependencies, source
+      sets and toolchain directly from build.gradle.
+    - Directory chooser dialog (l2fprod JDirectoryChooser): pinned to
+      l2fprod-common-directorychooser 6.9.1.
+    - Reorganized the source tree into the standard Gradle/Maven layout
+      (src/main/java, src/main/resources, src/test, src/robotGuiTest),
+      replacing the single Eclipse-style src/ folder.
+    - Fixed a duplicate Apache POI OOXML schema jar (poi-ooxml-lite next to
+      poi-ooxml-full) that could have silently picked the wrong copy of a
+      class in the merged runnable jar.
+    - Upgraded rsyntaxtextarea library 3.5.4 -> 3.6.0
+    - Upgraded NSIS (Windows installer) 3.12 -> 3.13
+
+0.38b (21/09/2026)
+    - Added Latvian (lv) language support to the UI internationalization.
+    - Added Serbian (sr, Latin script) language support to the UI
+      internationalization.
+    - Fixed CommentAction/UncommentAction: Uncomment silently failed on lines
+      with leading whitespace before the -- marker (e.g. after applying Increase
+      Indentation to already-commented lines, or when pasting pre-indented
+      commented SQL) - the marker is now located after any leading whitespace
+      instead of assuming column 0. Comment now inserts the marker after
+      existing indentation instead of always at column 0, keeping both actions
+      symmetric, and no longer marks blank lines within the selection.
+    - Upgraded rsyntaxtextarea library 3.5.3 -> 3.5.4
+
+0.38a (17/09/2026)
+    - Added a "Format DDL" menu action (Ctrl+Shift+D), right below Format SQL,
+      wired to the existing DDL formatter.
+    - Added Estonian (et) language support to the UI internationalization.
+    - Renamed the org.hibernate.jdbc.util SQL formatter package to
+      net.sourceforge.open_teradata_viewer.util.sql_formatter (no actual
+      Hibernate dependency); updated FormatSQLAction imports accordingly.
+    - Improved the SQL formatter: fixed BETWEEN...AND, line-comment, and
+      nested-CASE handling; added CASE/WHEN/ELSE/END support; and gave
+      ALTER TABLE, COMMENT ON, CTEs, subqueries, and OVER(...) window specs
+      their own correct layout instead of the generic clause/paren-based
+      rules.
+    - Upgraded rsyntaxtextarea library 3.5.2 -> 3.5.3
+
+0.37c (15/09/2026)
+    - Added Slovenian (sl) language support to the UI internationalization.
+    - Added a lightweight, dependency-free SQL formatter
+      (org.hibernate.jdbc.util package: IFormatter, FormatStyle,
+      SqlFormatterSupport) so FormatSQLAction compiles standalone, without
+      requiring the Hibernate ORM as a dependency.
+    - OTVSyntaxTextArea now sources its default editor font family from
+      RSyntaxTextArea's own FontUtil (OS-aware) instead of a hardcoded "Courier
+      New", while keeping Open Teradata Viewer's own Hi-DPI scaled size.
+    - Upgraded rsyntaxtextarea library 3.4.1 -> 3.5.2 (3.5.0/3.5.1 skipped:
+      leftover debug System.out.println in SmartHighlightPainter.paintLayer(),
+      removed upstream in 3.5.2)
+
+0.37b (14/09/2026)
+    - Added Czech (cs) language support to the UI internationalization.
+    - Extended Java 11 Look and Feel font scaling adjustment to include JSpinner
+      ("Spinner.font") alongside other input components.
+    - Migrated the two existing JUnit test cases (TestXMLBeautifier,
+      TestSHA1SumCalculator) from the legacy JUnit 3/4 style (extending
+      junit.framework.TestCase) to pure JUnit 5 Jupiter
+      (org.junit.jupiter.api.Test / Assertions), no longer relying on the
+      Vintage engine; unexpected-exception branches now use fail(e) instead of
+      assertTrue(false) for a proper failure cause.
+    - Upgraded rsyntaxtextarea library 3.4.0 -> 3.4.1
+    - Upgraded languagesupport library 3.4.0 -> 3.4.1
+    - Upgraded spellchecker library 3.4.0 -> 3.4.1 (updated underlying
+      dictionary words)
+    - Upgraded rhino library 1.7.15.1 -> 1.9.0 (required by rstalanguagesupport
+      3.4.1 due to updated AST model for JS spread syntax)
+
+0.37a (12/09/2026)
+    - Added Rust syntax highlighting.
+    - Migrated project build and runtime target from Java 8 to Java 11.
+    - Migrated test suite from JUnit 4 to JUnit 5. 
+    - Migrated the application's look-and-feel framework from Substance 7.3 to
+      Radiance 9.0.0.
+    - Fixed a Java 11 compilation error in TableSorter caused by the generified
+      DefaultTableModel#getDataVector() return type in JDK 9+.
+    - Fixed silent failure to load JDBC driver/plugin jars added to the
+      application's working directory at runtime under Java 9+, caused by the
+      system class loader no longer being a URLClassLoader; introduced a
+      dedicated URLClassLoader plus a DriverShim wrapper.
+    - Updated the "Edit drivers" dialog to keep showing the real driver class
+      name and jar location when a driver is loaded via a DriverShim.
+    - Fixed a ClassCastException in the About dialog when reading the Java home
+      path, caused by LibraryInfo.getMainJreJarInfo() returning a
+      Jdk9LibraryInfo instead of a JarLibraryInfo on any Java 9+ JVM.
+    - Improved the "driver class not found" message (both in the Edit Drivers
+      dialog and at startup) to state exactly which directory was scanned for
+      the jar, instead of a generic, silent, or unhelpful message.
+    - Fixed Groovy macro support on Java 9+: RunMacroAction now resolves the
+      "Groovy" JSR 223 engine through the same class loader Drivers uses for
+      dynamically-added jars (exposed via Drivers.getRuntimeClassLoader())
+      instead of its own class loader, and the hardcoded single-jar-name check
+      that used to gate it (broken by any Groovy jar/version change) was
+      replaced with a check for whether that engine is actually found.
+    - Replaced the fragile, lexicographic-string-based JDK version check with
+      Runtime.version().feature() >= 11; renamed isJDK18OrAbove() to
+      isJDK11OrAbove() and updated the startup error message accordingly.
+    - Fixed the application getting stuck on a broken/incompatible Look and Feel
+      selection (e.g. an old, no-longer-supported skin): every failure path now
+      restores the OS-appropriate default Look and Feel for the next restart and
+      lets startup continue, instead of only doing so for a few specific
+      exception types (and, for NoClassDefFoundError, forcing the app to exit
+      instead of just continuing).
+    - Updated XMLBeautifier test suite to match Java 11 JAXP/Xalan whitespace
+      handling; corrected expected output and replaced hardcoded \r\n with
+      System.lineSeparator() (no changes to production code).
+    - Upgraded rsyntaxtextarea library 3.3.4 -> 3.4.0
+    - Upgraded languagesupport library 3.3.0 -> 3.4.0 (requires Java 11)
+    - Upgraded spellchecker library 3.3.1 -> 3.4.0
+    - Bundled MySQL JDBC driver JAR v8.0.33 (mysql-connector-j-8.0.33.jar).
+    - Bundled Oracle JDBC driver JAR for Java 11 (ojdbc11.jar).
+
+0.36c (03/09/2026)
+    - Added Croatian (hr) language support to the UI internationalization.
+    - Added Lithuanian (lt) language support to the UI internationalization.
+    - Added Portuguese (pt) language support to the UI internationalization.
+    - Upgraded rsyntaxtextarea library 3.3.3 -> 3.3.4
+
+0.36b (02/09/2026)
+    - Fixed the Schema Browser toolbar toggle button showing a text label after
+      a language change instead of staying icon-only, because Swing re-applies
+      an Action's NAME to its bound button on every property change.
+    - Fixed AboutDialog: the OK button and the last database-info row could get
+      clipped when connected to a database; reworked the dialog's layout and
+      sizing so the OK button always sits fully visible below the last row,
+      regardless of look-and-feel or platform.
+    - Upgraded rsyntaxtextarea library 3.3.2 -> 3.3.3
+    - Upgraded autocomplete library 3.3.2 -> 3.3.3
+
+0.36a (31/08/2026)
+    - Added Undo/Redo toolbar buttons.
+    - Added Turkish language support to the UI internationalization.
+    - Fixed Turkish-locale case conversion corrupting database object names and
+      SQL keyword matching (Utilities, RunAction, ShowTableAction,
+      SelectFromAction, ShowViewAction, ShowProcedureAction, ShowMacroAction,
+      CustomSelectFromStatement, SchemaBrowser, Drivers, ConnectionData,
+      BasicFormatterImpl).
+    - Fixed find/replace search bar toggle menu items not being retranslated on
+      language change (they are backed by CollapsibleSectionPanel actions from
+      RSTAUI rather than OTV's own self-refreshing Action classes, so their
+      label was only ever set once, at menu bar construction time).
+    - Fixed find/replace search bar and dialog internal labels (Match Case,
+      Regex, Whole word, Find/Replace buttons, etc.) never picking up a language
+      change, because RSTAUI caches them in static final ResourceBundle fields
+      resolved once at class-load time; the fix reflectively reloads those
+      bundles and rebuilds the four affected components on every language change
+      (ApplicationFrame, ApplicationMenuBar).
+    - Fixed the main SQL editor's right-click context menu (Undo, Redo, Cut,
+      Copy, Paste, Delete, Select All, and the Folding submenu) never picking up
+      a language change, because RTextArea/RSyntaxTextArea cache these actions
+      in static fields shared by every text area in the application, created
+      once at first use (ApplicationFrame).
+    - Upgraded autocomplete library 3.3.1 -> 3.3.2
+    - Upgraded rstaui library 3.3.1 -> 3.3.2
+
+0.35c (29/08/2026)
+    - Added Handlebars syntax highlighting.
+    - Fixed language menu showing a redundant confirmation dialog when
+      re-selecting the already active language.
+    - Fixed Graphic Viewer actions retaining their pre-switch language the first
+      time the window is shown after a language change.
+    - Fixed NoSuchElementException in the SQL formatter when a closing
+      parenthesis has no matching outer SELECT context to restore (e.g.
+      malformed or partial SQL/DDL text).
+    - Upgraded rsyntaxtextarea library 3.3.0 -> 3.3.2 (3.3.1 skipped: introduces
+      a severe regression corrupting editor content on newline insertion, fixed
+      upstream in 3.3.2)
+    - Upgraded autocomplete library 3.3.0 -> 3.3.1
+    - Upgraded rstaui library 3.3.0 -> 3.3.1
+    - Upgraded spellchecker library 3.3.0 -> 3.3.1
+
+0.35b (28/08/2026)
+    - Added Protocol Buffers (.proto) syntax highlighting.
+    - Added translations for the 63 Graphic Viewer toolbar/menu actions (New,
+      Open, Cut, Zoom, Align, etc.), previously hardcoded in English regardless
+      of the selected language; their names now also refresh on a language
+      switch.
+    - Added the Connect, Disconnect, Format SQL, Insert, Delete, Edit and
+      Duplicate buttons that were already implemented but missing from the
+      toolbar.
+    - Updated the 8 built-in editor themes to set the fold indicator's "armed"
+      (hover) color, matching the corresponding rsyntaxtextarea 3.3.0 theme
+      update.
+    - Updated 5 of the 8 built-in editor themes to set the current line's
+      line-number color, matching the corresponding rsyntaxtextarea 3.2.0 theme
+      update.
+    - Improved menu bar language refresh: language changes now apply instantly 
+      without requiring an application restart.
+    - Fixed menu bar language refresh: menus were matched against hardcoded
+      English text, so they silently stopped updating after the first language
+      switch and submenus were never refreshed at all; menus are now tagged with
+      their i18n key at creation time and refreshed directly from it.
+    - Fixed HiDPI font/size scaling being applied on top of the JRE's own
+      per-monitor scaling on modern displays, doubling the effective scale
+      factor.
+    - Upgraded rsyntaxtextarea library 3.2.0 -> 3.3.0
+    - Upgraded autocomplete library 3.2.0 -> 3.3.0
+    - Upgraded languagesupport library 3.1.4 -> 3.3.0
+    - Upgraded rstaui library 3.2.0 -> 3.3.0
+    - Upgraded spellchecker library 3.2.0 -> 3.3.0
+    - Upgraded Mozilla Rhino library 1.7.7.1 -> 1.7.15.1 (with attached sources)
+      and removed unreferenced legacy Rhino JAR.
+
+0.35a (24/08/2026)
+    - Added Finnish language support to the UI internationalization.
+    - Fixed a bug where indenting invalid or empty XML content surfaced an error
+      to the user instead of leaving the content untouched.
+    - Removed duplicate keys from all messages*.properties files (kept the value
+      already in effect at runtime for each) and reorganized the affected
+      entries back into their proper sections for readability (kept the value
+      already in effect at runtime for each).
+    - Removed 304 unused i18n keys (never referenced in source) from all
+      messages*.properties files.
+    - Added 8 previously-missing i18n keys used by ConnectAction's "empty
+      connection name" flow, for all supported languages.
+    - Completed the stranded i18n change in ExceptionDialog so the "Tip" dialog
+      title is now translatable via dialog.tip.title.
+    - Upgraded rsyntaxtextarea library 3.1.6 -> 3.2.0
+    - Upgraded autocomplete library 3.1.5 -> 3.2.0
+    - Upgraded rstaui library 3.1.4 -> 3.2.0
+    - Upgraded spellchecker library 3.1.4 -> 3.2.0
+
+0.34c (20/08/2026)
+    - Added Norwegian (Bokmål) language support to the UI internationalization.
+      Used the Norwegian locale code "no" instead of the ISO-639-1-correct "nb":
+      Oracle JDBC maps the JVM default locale to its own NLS language/territory
+      settings at connect time, and "nb" is not recognized by older bundled
+      drivers (e.g. Oracle XE), causing connection failures under the Norwegian
+      UI language. For this reason, even though the ISO-639-1-correct locale for
+      Norwegian Bokmål is "nb", it could not be used without triggering the
+      above issue.
+    - Added Swedish language support to the UI internationalization.
+    - Added a "remember my choice" option to the startup proxy prompt: a new
+      checkbox lets the user opt out of being asked on every launch, whether
+      they choose to use a manual proxy or not; when opting to use one, the
+      existing credentials dialog now starts with its own "don't ask again"
+      checkbox pre-selected so the whole setup is captured in a single pass.
+    - Fixed Groovy macro engine looking for its jar
+      (groovy-all-3.0.0-alpha-1.jar) relative to the JVM's current working
+      directory instead of OTV's own installation directory, causing macro
+      execution to fail under some Linux desktop launchers (e.g. Debian 13
+      "trixie"); the associated error message now points to the correct location
+      too.
+    - Fixed a pre-existing Swing threading violation in the proxy credentials
+      dialog: component creation, the modal dialog display, and settings
+      persistence now all run on the Event Dispatch Thread instead of the
+      caller's background thread.
+    - Fixed a second Swing threading violation in the startup proxy prompt
+      (host/port dialog) - component creation and dialog show/dispose now run
+      entirely on the EDT.
+    - Upgraded rsyntaxtextarea library 3.1.5 -> 3.1.6
+
+0.34b (17/08/2026)
+    - Modernized Java 1.6-style code to Java 1.7 style: replaced explicit
+      generic type arguments with the diamond operator in 69
+      field/local-variable declarations across 36 classes (ApplicationFrame,
+      ApplicationMenuBar, Config, Console, Dialog, Drivers, Grid,
+      H2ExplainStrategy, HSQLDBExplainStrategy, History, ImageManager,
+      MySqlExplainStrategy, OracleExplainStrategy, SQLiteExplainStrategy,
+      SQLServerExplainStrategy, SwingFileDialogs, TeradataExplainStrategy,
+      UISupport, AnalyzeQueryAction, EditMacroAction, FavoritesAction,
+      RunAction, RunScriptAction, MacroManager, GeneralNode, GraphicViewer,
+      ListArea, MultiTextNode, HelpViewerWindow, HtmlViewerPanel, PluginFactory,
+      StreamUtil, StringUtil, SwingUtil, UtilException, Variant); no behavioral
+      change.
+    - Fixed ShowTableAction/ShowViewAction/ShowProcedureAction forcing the
+      schema/object name to upper case unconditionally, which broke object
+      lookup on case-sensitive MySQL installations (typically Linux) when the
+      real name wasn't already upper case; now skipped for MySQL connections
+      only, other database types unaffected.
+    - Fixed RunScriptAction's statement splitter treating every semicolon at
+      end-of-line as a statement terminator, which broke MySQL scripts
+      containing a CREATE PROCEDURE/FUNCTION/TRIGGER/EVENT with a BEGIN...END
+      body (each internal semicolon was mistaken for the end of the script);
+      MySQL routines are now read up to the semicolon that closes their own
+      top-level BEGIN...END nesting instead, other database types unaffected.
+    - Added a real MySQL column-name-discovery query
+      (information_schema.columns) so "SELECT * FROM table" now expands to an
+      explicit column list on MySQL connections too, as it already did for
+      Teradata/Oracle; supports both unqualified and schema-qualified relation
+      names, falling back to the connection's current database when no schema is
+      given.
+    - Fixed SelectFromAction forcing the relation name to upper case
+      unconditionally before the column-discovery lookup, which broke it on
+      case-sensitive MySQL installations (typically Linux) when the real
+      table/schema name wasn't already upper case; now skipped for MySQL
+      connections only, other database types unaffected.
+    - Modernized Java 1.6/1.7-style code to Java 1.8 style: converted 87
+      anonymous inner classes implementing a single-abstract-method interface
+      (Runnable, ActionListener, ChangeListener, PropertyChangeListener,
+      FilenameFilter, AdjustmentListener, HyperlinkListener) into lambda
+      expressions across 44 classes, with no other change needed in any of them;
+      no behavioral change.
+    - Modernized Java 1.6/1.7-style code to Java 1.8 style: converted an
+      anonymous Runnable and 2 anonymous ActionListener instances into lambda
+      expressions in each of CalculateMD5ChecksumAction,
+      CalculateSHA1ChecksumOfAFileAction and CalculateSHA1ChecksumOfATextAction,
+      additionally renaming the ActionListener parameter from "e" to "ae" in all
+      three since it would otherwise shadow the enclosing method's own "e"
+      (legal for an anonymous class, not for a lambda); no other behavioral
+      change.
+    - Modernized Java 1.6/1.7-style code to Java 1.8 style: converted an
+      anonymous Runnable into a lambda expression in SchemaBrowser's onCancel
+      handler, additionally renaming its catch-block variable from "t" to "t2"
+      since it would otherwise shadow the enclosing catch block's own "t"; no
+      other behavioral change.
+    - Modernized Java 1.6/1.7-style code to Java 1.8 style: converted 3
+      anonymous ActionListener instances into lambda expressions in
+      GraphicViewerPrintPreview, additionally changing a local variable's
+      declared type from Object to ActionListener since a lambda needs a
+      functional-interface target type (redundant casts removed accordingly); no
+      other behavioral change.
+    - Fixed FileIO.openFile() performing the text-area update (clear, load,
+      caret reposition) on the background thread started for every user action
+      instead of the EDT, racing against an earlier asynchronous
+      SwingUtilities.invokeLater() clear; depending on scheduling this left the
+      editor empty or corrupted the shared RSyntaxTextArea's Document for the
+      rest of the session. The whole update now runs inside a single
+      SwingUtilities.invokeAndWait() call; replaced the
+      TransferHandler.importData()-based "simulated paste" with a direct
+      textArea.setText() call, and added a refreshSourceTree() call after
+      loading so the source outline tree reflects the newly opened file instead
+      of staying stuck on the pre-clear empty state.
+    - Upgraded rsyntaxtextarea library 3.1.4 -> 3.1.5
+    - Upgraded autocomplete library 3.1.4 -> 3.1.5
+
+0.34a (13/08/2026)
+    - Added Spanish (es) language support to the UI internationalization.
+    - Refactored the reserved-word lookup in Utilities.java from a single
+      Teradata-only branch to a DatabaseType->StringList map, so the remaining 8
+      database types only need a resource file and a map entry, not new
+      branching logic.
+    - Added a verified reserved-word check for Oracle (110 words) to
+      canBeAValidObjectName, sourced from Oracle's official SQL Language
+      Reference.
+    - Added a verified reserved-word check for DB2 (400 words) to
+      canBeAValidObjectName, sourced from IBM's official Db2 LUW documentation.
+    - Added a verified reserved-word check for MySQL (260 words, only keywords
+      marked "(R)" for reserved) to canBeAValidObjectName, sourced from the
+      MySQL 8.4 Reference Manual.
+    - Added a verified reserved-word check for HSQLDB (339 words, HyperSQL 2.0
+      reserved keyword set) to canBeAValidObjectName.
+    - Added a verified reserved-word check for H2 (87 words, official
+      advanced.html keyword table, unconditionally-reserved "+" entries only) to
+      canBeAValidObjectName.
+    - Added a verified reserved-word check for Apache Derby (212 words, Derby
+      Reference Manual) to canBeAValidObjectName.
+    - Added a verified reserved-word check for SQL Server (185 words,
+      Microsoft's own enforced Transact-SQL/Azure Synapse keyword table,
+      excluding the non-enforced ODBC/ISO and "Future Keywords" lists) to
+      canBeAValidObjectName.
+    - canBeAValidObjectName now performs a verified reserved-word check for 8 of
+      the 9 supported database types; SQLite remains intentionally unchecked,
+      per its own documentation not distinguishing always-reserved words from
+      ones usable as unquoted identifiers.
+    - Removed a dead no-op loop left over from the original Teradata word-list
+      loading code.
+    - Fixed double-click on a saved database connection not triggering the
+      connect action, by translating the raw localization key before it reaches
+      JOptionPane's initialValue.
+    - Fixed Dialog's initialValue/options translation properly: centralized key
+      translation in the constructor (translateOptions/translateKey), applied
+      unconditionally, and fixed WaitingDialog to pass the "button.cancel"
+      localization key instead of pre-translated text - removing the need for
+      any heuristic.
+    - Removed the now-redundant manual options-translation loop from
+      Dialog.showOnEDT.
+    - Fixed About dialog OK button overlapping the Java Home path when no
+      database is connected.
+    - Added a "Cut as styled text" action and menu entry
+      (RSyntaxTextAreaEditorKit.CopyCutAsStyledTextAction's new cut variant,
+      RSTA 3.1.4), placed right below "Copy as styled text" in the Edit menu.
+    - Added the action.cut_styled / action.cut_styled.short_description i18n
+      keys to all 7 language files.
+    - Upgraded rsyntaxtextarea library 3.1.3 -> 3.1.4
+    - Upgraded autocomplete library 3.1.3 -> 3.1.4
+    - Upgraded languagesupport library 3.1.3 -> 3.1.4
+    - Upgraded rstaui library 3.1.3 -> 3.1.4
+    - Upgraded spellchecker library 3.1.3 -> 3.1.4
+
+0.33c (11/08/2026)
+    - Added Kotlin syntax highlighting.
+    - Upgraded rsyntaxtextarea library 3.1.2 -> 3.1.3
+    - Upgraded autocomplete library 3.1.2 -> 3.1.3
+    - Upgraded languagesupport library 3.1.2 -> 3.1.3
+    - Upgraded rstaui library 3.1.2 -> 3.1.3
+    - Upgraded spellchecker library 3.1.2 -> 3.1.3
+
+0.33b (10/08/2026)
+    - Added Markdown syntax highlighting.
+    - Added Danish language support to the UI internationalization.
+    - Fixed RunAction sending a trailing SQL*Plus "/" block terminator literally
+      to the JDBC driver, causing a spurious error after a successful CREATE
+      PROCEDURE/FUNCTION/etc..
+    - Fixed RunScriptAction's statement splitter breaking PL/SQL blocks (CREATE
+      PROCEDURE/FUNCTION/PACKAGE/TRIGGER/TYPE, DECLARE/BEGIN) into invalid
+      fragments at semicolons that are actually inside the block, not statement
+      separators.
+    - ConnectionData now stores the database type explicitly (set from the
+      connection wizard) instead of guessing it later from the JDBC URL, which
+      only recognized Teradata and Oracle out of the 9 supported types.
+    - Refactored Show Table/View/Procedure/Macro and Explain request into
+      per-database strategies (Teradata, Oracle) picked via
+      ShowObjectValidationStrategyFactory/ExplainStrategyFactory; unsupported
+      combinations now report a clear message instead of running the wrong SQL
+      dialect.
+    - Added Oracle support for Show Table/View/Procedure (DBMS_METADATA.GET_DDL)
+      and Explain request (EXPLAIN PLAN FOR + DBMS_XPLAN.DISPLAY).
+    - Fixed a latent bug in CustomSelectFromStatement that would have misread
+      table data as column names for database types other than Teradata/Oracle
+      once database-type detection was corrected.
+    - "Other" database option in the new-connection wizard now prompts for a
+      JDBC URL instead of silently doing nothing.
+    - Deleted ShowTableValidationStrategy.java, ShowViewValidationStrategy.java,
+      ShowProcedureValidationStrategy.java, ShowMacroValidationStrategy.java
+      (replaced by per-database Show*ValidationStrategy.java).
+    - Added DB2 support for Show View and Show Procedure (SYSCAT.VIEWS.TEXT /
+      SYSCAT.ROUTINES.TEXT); Show Table and Explain request remain unsupported
+      for DB2 (no SQL-callable equivalent exists — db2look/db2exfmt are
+      command-line-only tools).
+    - Added MySQL support for Show Table/View (SHOW CREATE TABLE/VIEW),
+      Show Procedure (SHOW CREATE PROCEDURE) and Explain request
+      (EXPLAIN FORMAT=TREE, requires MySQL 8.0.16+).
+    - IShowObjectValidationStrategy gained a default getResultColumnIndex()
+      method (defaulting to 1) to support dialects like MySQL where the DDL
+      isn't always in the first result column, without touching any existing
+      strategy class.
+    - Added SQLite support for Show Table/View (reading the original CREATE
+      TABLE/VIEW text verbatim from sqlite_master) and Explain request (EXPLAIN
+      QUERY PLAN); Show Procedure remains unsupported for SQLite, which has no
+      server-side stored procedures.
+    - Added HSQLDB support for Show View/Procedure
+      (INFORMATION_SCHEMA.VIEWS/ROUTINES) and Explain request
+      (EXPLAIN PLAN FOR); Show Table remains unsupported (no confirmed
+      single-query DDL mechanism found).
+    - Added H2 support for Show Table/View (SCRIPT NODATA ... TABLE, confirmed
+      from H2's parser source - the same statement covers both) and Explain
+      request (EXPLAIN); Show Procedure remains unsupported (H2 has no native
+      SQL stored procedures, only Java-backed CREATE ALIAS functions).
+    - Added Derby support for Show View (SYS.SYSVIEWS.VIEWDEFINITION); Show
+      Table and Show Procedure remain unsupported (no reliable DDL
+      reconstruction / procedures are always Java-backed); Explain request is
+      deliberately not implemented for Derby, since its only readable mechanism
+      (RUNTIMESTATISTICS) requires actually executing the statement, unlike
+      every other database here.
+    - Added SQL Server support for Show View/Procedure
+      (OBJECT_DEFINITION/OBJECT_ID) and Explain request (SET
+      SHOWPLAN_TEXT ON/OFF, carefully scoped with guaranteed cleanup since it is
+      session-sticky); Show Table remains unsupported (no plain-T-SQL equivalent
+      exists).
+    - Fixed 12 literal (unescaped) accented characters in
+      messages_it.properties.
+    - Fixed a Substance L&F UIThreadingViolationException: the 4 Show*Action
+      classes called JOptionPane.showInputDialog (inherited via Dialog, no EDT
+      protection) from a background thread; added a proper
+      Dialog.showInputDialog(Object) using the same invokeAndWait pattern as the
+      rest of the class, which every existing call site now resolves to
+      automatically.
+    - ShowTable/View/Procedure/MacroAction now check whether the current
+      database type is supported before prompting for the object name, instead
+      of after — the outcome never depended on the name typed, so asking first
+      was wasted effort whenever the command wasn't supported.
+    - Utilities.canBeATeradataObjectName renamed to canBeAValidObjectName and
+      made database-aware: the maximum identifier length now depends on the
+      connected database type (Teradata 30 unchanged,
+      Oracle/DB2/HSQLDB/Derby/SQL Server 128, MySQL 64, SQLite/H2 unlimited)
+      instead of always being 30; the Teradata reserved-word check now only runs
+      for an actual Teradata connection, since no verified reserved-word list
+      exists here for the other 8 database types.
+    - Upgraded rsyntaxtextarea library 3.1.1 -> 3.1.2 
+    - Upgraded autocomplete library 3.1.1 -> 3.1.2
+    - Upgraded languagesupport library 3.1.1 -> 3.1.2
+    - Upgraded rstaui library 3.1.1 -> 3.1.2
+    - Upgraded spellchecker library 3.1.1 -> 3.1.2
+
+0.33a (04/08/2026)
+    - Added the "Druid" editor theme (new in RSyntaxTextArea 3.1.1) to the "Look
+      & Feel" - "Editor Theme" menu.
+    - Updated english_dic.zip to include the new programming.dic word list
+      required by SpellChecker 3.1.1.
+    - Upgraded rsyntaxtextarea library 3.1.0 -> 3.1.1 
+    - Upgraded autocomplete library 3.1.0 -> 3.1.1
+    - Upgraded languagesupport library 3.1.0 -> 3.1.1
+    - Upgraded rstaui library 3.1.0 -> 3.1.1
+    - Upgraded spellchecker library 3.1.0 -> 3.1.1
+
+0.32c (03/08/2026)
+    - Added Ukrainian language support to the UI internationalization.
+    - Upgraded rsyntaxtextarea library 3.0.8 -> 3.1.0
+    - Upgraded autocomplete library 3.0.5 -> 3.1.0
+    - Upgraded languagesupport library 3.0.2 -> 3.1.0
+    - Upgraded rstaui library 3.0.6 -> 3.1.0
+    - Upgraded spellchecker library 3.0.4 -> 3.1.0
+
+0.32b (01/08/2026)
+    - Added Dutch language support to the UI internationalization.
+    - Upgraded rsyntaxtextarea library 3.0.6 -> 3.0.8
+
+0.32a (31/07/2026)
+    - Added Assembler (6502) syntax highlighting.
+    - Upgraded rsyntaxtextarea library 3.0.4 -> 3.0.6
+    - Upgraded autocomplete library 3.0.4 -> 3.0.5
+    - Upgraded rstaui library 3.0.4 -> 3.0.6
+    - Enhanced NSIS-based Windows installer: added a pre-installation cleanup
+      step that deletes artifacts from prior installations without affecting
+      user configuration files, guaranteeing a clean and safe upgrade path.
+
+0.31c (30/07/2026)
+    - Fixed row-identity resolution in ResultSetTable#getOriginalSelectedRow():
+      switched from content-based equality to reference identity, preventing
+      Edit/Delete/Duplicate from silently targeting the wrong database row when
+      the grid is sorted and duplicate-looking rows are present.
+    - Migrated Excel export from HSSF (.xls) to XSSF (.xlsx): the legacy BIFF8
+      format caps out at 65,536 rows per sheet and threw
+      IllegalArgumentException on larger result sets; .xlsx supports over one
+      million rows.
+    - Fixed LobExportAction#startsWith(): a LOB shorter than the file-signature
+      being checked no longer produces a false-positive match, which could
+      mislabel very small or empty exported LOBs with the wrong file extension.
+    - Fixed multi-statement script splitting in RunScriptAction: semicolons
+      inside single-quoted string literals were incorrectly treated as statement
+      terminators, silently truncating and misaligning statements whose data
+      contained a trailing semicolon.
+    - Fixed platform-dependent character encoding when opening and saving SQL
+      files: reads and writes now explicitly use UTF-8 instead of the JVM's
+      default charset, preventing corruption of non-ASCII characters across
+      different OSes/locales.
+    - Fixed checksum comparison in the MD5/SHA1 "Compare" dialogs: switched from
+      case-sensitive to case-insensitive matching, since hex-encoded checksums
+      are case-insensitive by definition and this tool always displays its own
+      result in lowercase.
+    - Hardened database connection password handling in ConnectAction: switched
+      from JPasswordField#getText() (String) to getPassword() (char[]),
+      consistent with how HTTPAuthProxy and SwingDialogs already handle it
+      elsewhere in the project.
+    - Fixed a Swing thread-safety violation in WaitingDialog#run(): the
+      elapsed-time label was updated directly from the Timer's background thread
+      instead of the EDT, now wrapped in SwingUtilities.invokeLater().
+    - Removed the hardcoded 1024-column limit in Grid#calculateWidths(): the
+      width array is now sized dynamically from the actual row data, preventing
+      ArrayIndexOutOfBoundsException on wide result sets when exporting to a
+      flat file.
+    - Fixed a Swing thread-safety violation in Console#print(): text-component
+      updates were mutated directly from background threads (every action's
+      console output), now dispatched through SwingUtilities.invokeLater();
+      log-file writing is left on the calling thread.
+    - Upgraded poi library 4.1.0 -> 5.5.1
+
+0.31b (28/07/2026)
+    - Added ActionScript syntax highlighting.
+    - Added BBCode syntax highlighting.
+    - Added Delphi syntax highlighting.
+    - Added DTD syntax highlighting.
+    - Added Fortran syntax highlighting.
+    - Added Go syntax highlighting.
+    - Added .htaccess syntax highlighting.
+    - Added JSON with Comments (JSHintrc-style) syntax highlighting.
+    - Added LaTeX syntax highlighting.
+    - Added Makefile syntax highlighting.
+    - Added Properties syntax highlighting.
+    - Added SAS syntax highlighting.
+    - Added Tcl syntax highlighting.
+    - Upgraded rsyntaxtextarea library 3.0.3 -> 3.0.4
+    - Upgraded autocomplete library 3.0.0 -> 3.0.4
+    - Upgraded languagesupport library 3.0.0 -> 3.0.2
+    - Upgraded rstaui library 3.0.0 -> 3.0.4
+    - Upgraded spellchecker library 3.0.0 -> 3.0.4
+
+0.31a (11/07/2026)
+    - Added German language support to the UI internationalization.
+    - Refactored update-check mechanism: replaced the unreliable SourceForge
+      changes.txt scraping with the GitHub Releases REST API (Strategy pattern)
+      parsed via the org.json library, and fixed proxy handling that silently
+      ignored manually configured host/port (Factory-built java.net.Proxy
+      replaces broken proxyHost/proxyPort system properties).
+    - Fixed resource leak in Context#setResultSet(): the Statement/ResultSet of
+      the superseded query is now closed instead of being silently discarded.
+
+0.3c (07/07/2026)
+    - Added internationalization support in the UI: dynamic language selection
+      (English and Italian) to improve global accessibility and user experience.
+    - Adopted Java 8 language features:
+      - Main.java: replaced anonymous Runnable with a lambda in
+        SwingUtilities.invokeLater.
+      - RunAction.java: replaced anonymous Runnable with a lambda for the
+        onCancel callback.
+    - Modernized iteration and collection operations:
+      - SwingUtil.java: getRootFrame() now uses
+        Arrays.stream().filter().findFirst().
+      - StringUtil.java: anyOfString(), unionList(), and tokenizeList() now use
+        Stream API operations.
+      - Config.java: getDatabases() and saveDatabases() modernized with Stream
+        API.
+    - Fixed resource leaks:
+      - Utilities.java: closed InputStream in openURLWithDefaultBrowser().
+      - MD5SumCalculator.java: added try-with-resources for FileInputStream.
+      - SHA1SumCalculator.java: added try-with-resources for FileInputStream.
+      - NewMacroAction.java: added try-with-resources for PrintWriter.
+      - RunMacroAction.java: replaced try-finally with try-with-resources for
+        BufferedReader.
+    - Improved Utilities.java:
+      - Fixed a redundant repeated toUpperCase() call in Utilities.java:
+        canBeATeradataObjectName() now converts the text to uppercase once
+        before the loops instead of calling toUpperCase() on every inner
+        iteration, and caches the current character in a local variable to avoid
+        repeated charAt() calls.
+      - cloneObject() now uses try-with-resources for ObjectOutputStream and
+        ObjectInputStream, ensuring streams are always closed even if an
+        exception occurs during serialization or deserialization.
+      - canBeATeradataObjectName() now uses a pre-built HashSet for O(1)
+        character lookup, replacing the O(n*m) double loop over the legal
+        characters array.
+    - Improved StringUtil.java:
+      - Fixed a line-ending normalization bug in StringUtil.java: conformize()
+        now correctly handles Windows-style \r\n sequences by skipping the \n
+        that follows a \r, preventing the insertion of spurious blank lines when
+        displaying stored procedure, macro, or view bodies on Windows.
+      - Simplified toBoolean() in StringUtil.java: removed the redundant else
+        branch, returning false directly after the positive condition check.
+    - Modernized and hardened the update check mechanism in UpdateChecker.java:
+      - Replaced the simplified URL.openStream() with a robust HttpURLConnection
+        implementation to allow for better control over the HTTP request
+        lifecycle.
+      - Fixed a 403 Forbidden error during update checks: added a standard
+        "User-Agent" header to the request to prevent SourceForge from blocking
+        the connection as a bot/automated script.
+      - Improved network reliability: implemented explicit connection and read
+        timeouts (10 seconds) to prevent the application from hanging
+        indefinitely in case of repository or network latency.
+      - Added HTTP response code validation: the client now explicitly checks
+        for HTTP_OK (200) before attempting to read the version file.
+      - Secure update communication: updated Config.java to use HTTPS for
+        HOME_PAGE, ensuring all version queries are performed over an encrypted
+        channel.
+    - Optimized string concatenations in Console.java: getGreatestFileIndex now
+      uses StringBuilder for improved performance.
+    - Improved exception handling in AWTExceptionHandler.java,
+      TextPropsDialog.java, and GraphicViewerUndoManager.java: replaced
+      ExceptionDialog.hideException with appropriate logging and user
+      notifications to avoid silently suppressing errors.
+    - Full Hi-DPI support: implemented a comprehensive scaling system for
+      high-resolution displays (4K/Retina). This includes automatic font
+      resizing via UIManager, dynamic UI geometry scaling (dividers, row heights
+      and paddings) and OS-level DPI-awareness to eliminate the "blur" effect on
+      Windows and macOS.
+    - Applied try-with-resources across code handling streams and other closable
+      resources to ensure automatic cleanup.
+    - Simplified null comparisons in TableSorter.java: compare now uses
+      Comparator.nullsFirst for better readability.
+    - Simplified a redundant double-negation condition in Console.java: print()
+      now uses a straightforward > comparison instead of the equivalent but
+      unnecessarily convoluted !( ... &lt;= ...) expression.
+    - Fixed Event Dispatch Thread (EDT) violations: ensured all Swing component
+      creation and UI updates are executed on the EDT to prevent
+      UiThreadingViolationException.
+    - Fixed a resource leak in RunScriptAction.java: performThreaded() now
+      closes the Statement in the finally block, preventing database cursor
+      accumulation on every script execution.
+    - Fixed a logical bug in AWTExceptionHandler.java: corrected a faulty
+      constructor condition (logger initialization was blocked by an incorrect
+      if (logger != null) check).
+    - Fixed a potential NullPointerException in ApplicationFrame.java:
+      loadMacros() now performs a null check on the array returned by
+      File.list() before iterating over the macro directory entries.
+    - Fixed a redundant and misleading String.format() call in
+      ApplicationFrame.java: getFileIsTooLarge() now invokes
+      MessageFormat.format() directly, removing the superfluous String.format()
+      wrapper that had no effect on the output.
+    - Fixed a resource leak in FileIO.java: writeFileAsWebPage() now uses
+      try-with-resources for PrintWriter, ensuring the file handle is always
+      closed even if an exception occurs during HTML generation.
+    - Fixed a resource leak in RunAction.java: performThreaded() now closes the
+      PreparedStatement in a finally block, preventing database cursor
+      accumulation on every query execution. Also closes the original statement
+      before reassigning it in the read-only fallback path.
+    - Fixed a Timer thread leak in WaitingDialog.java: the Timer instance is now
+      stored in a field and explicitly cancelled in hide(), preventing its
+      internal thread from accumulating with each query execution.
+    - Fixed a NullPointerException in EditAction.java: performThreaded() now
+      wraps the ResultSet.getMetaData() call in a try-catch to handle the Oracle
+      JDBC driver throwing NPE internally instead of returning null.
+    - Fixed a potential NumberFormatException in Console.java:
+      getGreatestFileIndex() now wraps the integer parsing of log file suffixes
+      in a try-catch, skipping files whose suffix is not a valid integer. Also
+      replaced the deprecated new Integer(String) constructor with
+      Integer.valueOf().
+    - Fixed a misleading statement ordering in ApplicationFrame.java:
+      destroyObjectChooser() now calls splitPane.setRightComponent(null) before
+      nulling the rightComponent field, making the intent explicit and
+      preventing accidental regressions if the two lines are ever reordered.
+    - Fixed a potential NullPointerException in Config.java: saveSetting() now
+      calls equals() on the non-null currentValue rather than on the potentially
+      null value parameter.
+    - Fixed a potential NullPointerException in UpdateChecker.java: run() now
+      guards against Config.getSetting() returning null before calling trim() on
+      the proxy remember-configuration setting.
+    - Fixed a potential NullPointerException in HTTPAuthProxy.java: the
+      constructor now null-checks the value returned by Config.getSetting()
+      before calling length() on the proxy user setting.
+    - Fixed a potential NullPointerException in CustomAction.java:
+      mouseClicked() now guards against a null parent reference while traversing
+      the component hierarchy in search of a JOptionPane and a JDialog ancestor.
+    - Fixed a NullPointerException in ExplainRequestAction.java:
+      performThreaded() now returns early if WaitingDialog construction fails
+      with InterruptedException, preventing subsequent null dereference. Also
+      removed a redundant waitingDialog.hide() call that duplicated the one
+      already present in the finally block.
+    - Fixed a potential NullPointerException and ArrayIndexOutOfBoundsException
+      in LobPasteAction.java: performThreaded() now checks that savedLobs is
+      non-null and non-empty before attempting to paste, printing a warning
+      message if no Lob has been copied yet.
+    - Reduced redundant LanguageManager listener registrations in
+      AnalyzeQueryAction.java: merged two separate language change listeners
+      into one, updating both NAME and SHORT_DESCRIPTION in a single callback.
+    - Fixed a NullPointerException in ShowMacroAction.java: performThreaded()
+      now returns early if WaitingDialog construction fails with
+      InterruptedException, consistent with the fix applied to
+      ExplainRequestAction.java. Also replaced string concatenation in loop with
+      StringBuilder for improved performance on large macro bodies.
+    - Fixed NullPointerExceptions and string concatenation in loop in
+      ShowTableAction.java and ShowViewAction.java: both performThreaded()
+      methods now return early if WaitingDialog construction fails with
+      InterruptedException, and use StringBuilder instead of string
+      concatenation when assembling the object body, consistent with the fix
+      applied to ShowMacroAction.java.
+    - Fixed a NullPointerException and string concatenation in loop in
+      ShowProcedureAction.java: performThreaded() now returns early if
+      WaitingDialog construction fails with InterruptedException, and uses
+      StringBuilder instead of string concatenation when assembling the
+      procedure body, consistent with the fix applied to ShowMacroAction.java,
+      ShowTableAction.java, and ShowViewAction.java.
+    - Fixed a potential NullPointerException in ExportInsertsAction.java:
+      performThreaded() now guards against Context.getQuery() returning null
+      before passing it to the Scanner constructor, falling back to "?" as the
+      table name placeholder when no query has been executed yet.
+    - Fixed a misleading null check and a potential NullPointerException in
+      NewMacroAction.java: performThreaded() now guards against macro.getFile()
+      returning null instead of checking File for null (which can never be null
+      after construction), and removed the redundant inner null check on file.
+    - Fixed a logic error in HelpAction.java: performThreaded() no longer aborts
+      opening the help window when a non-critical image resource is missing; it
+      now logs the warning and continues, so the help viewer opens even if some
+      images are unavailable.
+    - Fixed a resource leak in ExportExcelAction.java: performThreaded() now
+      wraps HSSFWorkbook in a try-with-resources block, ensuring the workbook
+      and its internal resources are properly closed after the Excel file is
+      written.
+    - Fixed a resource leak in ExportPdfAction.java: performThreaded() now
+      closes the iText Document in a finally block, ensuring it is always closed
+      even if an exception occurs while adding content to the PDF.
+    - Fixed a permanent action disablement bug in IndentXMLAction.java:
+      performThreaded() now re-enables the action in a finally block, ensuring
+      it is always re-enabled even if an unexpected exception occurs during XML
+      formatting.
+    - Removed dead code in LookAndFeelAction.java: deleted the private method
+      selectPrecedingLookAndFeelMenuItem(), which was never called and also
+      contained a latent ArrayIndexOutOfBoundsException when the Look and Feel
+      menu could not be found in the menu bar.
+    - Fixed a bug in SwingUtil.java: computeColor() was using the Green
+      component twice instead of Green and Blue, causing the returned color to
+      always have a zero Blue component; corrected the third argument to average
+      the Blue channels of the two input colors.
+    - Fixed dead code in Logger.java: processLogQueue() was checking for
+      Level.ERROR inside a branch that already excluded ERROR entries, making
+      that condition always false; removed the redundant Level.ERROR check from
+      the inner if, keeping only Level.WARN for stderr routing.
+    - Fixed a NullPointerException and a resource leak in SchemaBrowser.java:
+      ObjectNode.loadChildren() now returns early if WaitingDialog
+      construction fails with InterruptedException; addQuery(String, boolean)
+      now closes the Statement and ResultSet via try-with-resources,
+      preventing database cursor accumulation on every schema browser node
+      expansion.
+    - Also fixed spurious "Missing resource key" warnings in
+      ExportPreviewer.java, ExportExcelAction.java, ExportFlatFileAction.java,
+      and ExportInsertsAction.java by passing raw i18n keys to Dialog.show()
+      instead of pre-translated strings.
+    - Fixed a resource leak in MacroManager.java: loadMacros() now wraps
+      XMLDecoder in a try-with-resources block, ensuring the decoder and its
+      underlying FileInputStream are always closed after reading the macro
+      definition file.
+    - Upgraded Teradata JDBC driver 16.20.00.12 -> 20.00.00.56
+    - Upgraded itext library 5.5.13 -> 5.5.13.5
+
+0.3b (10/05/2019)
+    - Added CSV syntax highlighting. Alternating columns are colored differently
+      to easily distinguish them when viewing as plain text.
+    - Upgraded rsyntaxtextarea library 3.0.2 -> 3.0.3
+    - Upgraded Teradata JDBC driver 16.20.00.10 -> 16.20.00.12
+    - Upgraded jsqlparser library 1.3 -> 2.0
+    - Upgraded poi library 4.0.1 -> 4.1.0
+
+0.3a (19/02/2019)
+    - Upgraded rsyntaxtextarea library 3.0.1 -> 3.0.2
+
+0.29c (11/01/2019)
+    - Added Lua syntax highlighting.
+    - Upgraded rsyntaxtextarea library 2.6.1 -> 3.0.1
+    - RSyntaxTextArea now compiles against Java 8.
+    - "Copy as RTF" action changed to "Copy as Styled Text", and now copies as
+      either HTML or RTF, depending on the drop target. Now more compatible with
+      Microsoft Word, Outlook and other applications.
+    - Simple YAML code folding, based on indentation.
+    - Fixed a few minor bugs.
+    - Upgraded languagesupport library 2.6.0 -> 3.0.0
+    - RSTALanguageSupport: This release brings the minimum required JRE to Java
+      8.
+    - Upgraded spellchecker library 2.6.0 -> 3.0.0
+    - SpellChecker: This release brings the minimum required JRE to Java 8.
+    - Upgraded rstaui library 2.6.1 -> 3.0.0
+    - RSTAUI: This release brings the minimum required JRE to Java 8.
+    - Upgraded autocomplete library 2.6.1 -> 3.0.0
+    - AutoComplete: This release bumps the minimum required JRE to Java 8 and
+      makes minor changes to support RSyntaxTextArea 3.0.1.
+
+0.29b (14/12/2018)
+    - Added the "Calculate the SHA1 Checksum of a file" action and the suited
+      menu voice.
+    - Added the "Calculate the SHA1 Checksum of the selected text" action and
+      the suited menu voice.
+    - Added unit tests for the "Calculate the SHA1 Checksum of the selected
+      text" functionality.
+    - Upgraded Teradata JDBC driver 16.20.00.06 -> 16.20.00.10
+    - Upgraded joda-time library 2.9.9 -> 2.10.1
+    - Upgraded poi library 4.0.0 -> 4.0.1
+    - Upgraded rhino library 1.7.9 -> 1.7.10
+
+0.29a (19/10/2018)
+    - Fixed the "Insert" action to add a new record to an empty table.
+
+0.28c (16/10/2018)
+    - Added the "Calculate the MD5 Checksum" action and the suited menu voice.
+    - Added the detector of the name of the columns of the ORACLE tables. The
+      preferred keystroke to bind the action "SELECT * FROM .." is still Ctrl+S
+      (Cmd+S on Mac). This functionality can be used only when connected to an
+      ORACLE database.
+
+0.28b (12/10/2018)
+    - The preferred keystroke to bind the action To upper case is Ctrl+Shift+U
+      (Cmd+Shift+U on Mac).
+    - The preferred keystroke to bind the action To lower case is Ctrl+Shift+L
+      (Cmd+Shift+L on Mac).
+    - TextArea.font uses the monospaced Font.
+    - Upgraded itext library 5.5.12 -> 5.5.13
+
+0.28a (10/10/2018)
+    - Changed the default Font size of the Swing components.
+    - The preferred keystroke to bind the action Comment is Ctrl+7 (Cmd+7 on
+      Mac).
+    - The preferred keystroke to bind the action Uncomment is Ctrl+Shift+7
+      (Cmd+Shift+7 on Mac).
+    - The preferred keystroke to bind the action Invert case is Ctrl+Shift+I
+      (Cmd+Shift+I on Mac).
+    - Upgraded jsqlparser library 1.2 -> 1.3
+
+0.27c (04/10/2018)
+    - Fixed the "Edit" action to edit the selected record of the result set.
+    - Changed the Font of the comments used by the default style of the text
+      editor.
+
+0.27b (01/10/2018)
+    - Changed the style of the text editor programmatically.
+    - Upgraded Teradata JDBC driver 16.20.00.06 -> 16.20.00.08
+    - Upgraded poi library 3.17 -> 4.0.0
+
+0.27a (14/05/2018)
+    - Fixed an issue with the macros menu: folders are ignored.
+    - Upgraded jsqlparser library 1.1 -> 1.2
+
+0.26c (09/05/2018)
+    - The "Look and Feel" menu is scrollable.
+    - The "View As (Highlighting File Type)" sub-menu is scrollable.
+    - The "Macros" menu is scrollable.
+
+0.26b (08/05/2018)
+    - Fixed an issue with the "Save file" functionality: if the selected file in
+      the Save Dialog isn't available, the error message isn't shown.
+    - Upgraded groovy library 2.5.0 alpha 1 -> 3.0.0 alpha 1
+
+0.26a (07/05/2018)
+    - Fixed an issue with the macros menu: non-available scripts are deleted
+      from the macros menu, if the user decides to delete them.
+    - Upgraded rhino library 1.7.6 -> 1.7.9
+
+0.25c (03/05/2018)
+    - Added the macro support and the suited menu voices. You can write the
+      macros in JavaScript and Groovy.
+    - The user manual has been updated with the added capabilities.
+
+0.25b (26/03/2018)
+    - Added the "Pretty print (XML only - with line breaks)" action and the
+      suited menu voice.
+    - Added unit tests for the "Pretty print (XML only - with line breaks)"
+      functionality.
+    - Tabs are emulated by spaces initially.
+    - Upgraded Teradata JDBC driver 16.20.00.04 -> 16.20.00.06
+
+0.25a (26/02/2018)
+    - Fixed a bug of the UI: if the user interrupts the execution of the SQL
+      statement by clicking the Cancel command button, the client can execute
+      another SQL statement.
+    - Upgraded Teradata JDBC driver 16.10.00.03 -> 16.20.00.04
+    - Upgraded itext library 5.5.11 -> 5.5.12
+    - Upgraded joda-time library 2.4 -> 2.9.9
+    - Upgraded poi library 3.16 -> 3.17
+
+0.24c (14/07/2017)
+    - Added TypeScript syntax highlighting and code folding.
+    - Added the syntax highlighting for Dockerfiles.
+    - Added YAML syntax highlighting.
+    - Added .ini file syntax highlighting.
+    - Added the syntax highlighting for the hosts file.
+    - Added another "dark" theme, Monokai.
+    - The OTVSyntaxTextArea has been replaced by the RSyntaxTextArea library
+      (2.6.1).
+    - The autocomplete module of the OTVSyntaxTextArea has been replaced by the
+      autocomplete library of RSyntaxTextArea (2.6.1).
+    - The languagesupport module of the OTVSyntaxTextArea has been replaced by
+      the languagesupport library of RSyntaxTextArea (2.6.0).
+    - The staui module of the OTVSyntaxTextArea has been replaced by the rstaui
+      library of RSyntaxTextArea (2.6.1).
+    - The spellchecker module of the OTVSyntaxTextArea has been replaced by the
+      spellchecker library of RSyntaxTextArea (2.6.0).
+    - Added the "matched bracket" popup, showing the line containing a matched
+      bracket, if it is scrolled off-screen; added the suited menu voice.
+    - Alt+up/down arrows can move blocks of lines, not just single lines.
+    - RSTAUI: This release fixes a minor localization issue with the context
+      menu in Italian.
+    - The SQL parser has been replaced by the JSqlParser library (1.1).
+    - Other minor bugs fixed.
+    - Removed the animated assistant.
+    - Removed the commons-io library.
+    - The user manual has been updated with the added capabilities.
+    - Upgraded Teradata JDBC driver 15.10.00.09 -> 16.10.00.03
+    - Upgraded itext library 5.5.7 -> 5.5.11
+    - Upgraded poi library 3.12 -> 3.16
+    - Upgraded rhino library 1.7.6 -> 1.7.7.1
+
+0.24b (07/10/2015)
+    - Added less syntax highlighting and code folding.
+    - Improved default key bindings on OS X.
+    - Adds removed TextArea constructors.
+    - Added unit tests for CSS syntax highlighting.
+    - SyntaxTextArea.setBackground(null) throw NPE.
+    - setBackground() does not work on ErrorStrip.
+    - ErrorStrip marked occurrences on line 0 have top 2 pixels cut off.
+    - Fixed error marker displacement in TaskTagParser.
+    - Added support for highlighting JSON keys as IToken.VARIABLE.
+    - Fix: macro name is lost at saving to file.
+    - Cleaned up warnings in previously generated JSONTokenMaker source file.
+    - Added 'mark occurrences' of variables in less files.
+    - Fixed broken unit test of the text editor.
+    - Fixed infinite loop in HtmlFoldParser.
+    - Fix: accidentally forgot code folding for .jshintrc files.
+    - Removed some compiler warnings.
+    - Removed System.out.println from HTML fold parser.
+    - Fixes an occasional sorting bug when there were many completions
+      representing functions or methods. FunctionCompletions with the same name
+      should compare based on number of arguments as well.
+    - Added code completions for standard Less functions.
+    - Don't print IOExceptions to the application console.
+    - Fixed a minor issue.
+    - Improved interval expression syntax of the SQL parser.
+    - Added support of hex values (0xabc54, x'abc567') to the SQL parser.
+    - Added support of system parameters (e.g. @@SPID) to the SQL parser.
+    - Added support of signed parameters to the SQL parser.
+    - Added support for SELECT SKIP FIRST ... to the SQL parser.
+    - Completely rewritten S_IDENTIFIER rule of the SQL parser to accept
+      hopefully all possible UTF-8 letters without specifying some additional
+      rules.
+    - Allow Server within multipart names of the SQL parser to act as database
+      link.
+    - Added support for row constructors in conditions to the SQL parser.
+    - Some refactorings for TablesNamesFinder to improve usability of the SQL
+      parser.
+    - Established JJTree nodes for columns and tables (look at SelectASTTest)
+      for first usages of the SQL parser.
+    - Added support for MySQL GROUP_CONCAT to the SQL parser.
+    - Upgraded Teradata JDBC driver 15.10.00.05 -> 15.10.00.09
+    - Upgraded itext library 5.5.6 -> 5.5.7
+
+0.24a (26/06/2015)
+    - Added MXML syntax highlighting and code folding.
+    - Added unit tests.
+    - Added unit tests for Ruby.
+    - Added unit tests for D, Dart and Groovy.
+    - Fixed some doclint errors.
+    - JavaScript: jshint support now allows scanning parent directory tree for
+      .jshintrc.
+    - Global types such as 'Math' were not recognized.
+    - Added a message to stdout when java.net.URI is selected in code completion
+      window.
+    - Java: Fixed most compiler warnings.
+    - Fixed Java 8 signatures parsing.
+    - Added bootstrap support.
+    - Added support for Java 8 invoke dynamic constants.
+    - CSS: Added completions for font-related and other miscellaneous
+      properties.
+
+0.23c (28/05/2015)
+    - Added Ruby syntax highlighting.
+    - Added Scala syntax highlighting.
+    - Added support for ORACLE, DB2, MySQL, SQLite, HSQLDB, H2, Derby, SQL
+      Server and other databases.
+    - The scrollbar was not displayed, the tooltip was huge and flowed on the
+      other screen, if the user uses two monitors and a long HTML text is
+      entered in the text editor.
+    - Removed printing to stdout in TextAreaBase.
+    - Removed accidentally added printf for debugging purposes.
+    - Added unit tests for OTVDocument and SyntaxDocument.
+    - Added unit test for Gutter.
+    - FileLocation.create(String) creates URLFileLocations if appropriate;
+      passing a parameter of the form "ftp://user@domain.com/path/file.java"
+      returned an (incorrect) FileFileLocation, not a URLFileLocation.
+    - Improved support for non-opaque editors. Now the rendering engine of the
+      editor paints bracket matching, line highlights etc.., even if the editor
+      is not opaque.
+    - Formatting changes to translucent SyntaxTextAreas.
+    - Added unit tests for Theme class and fixed a couple of bugs in it.
+    - DumbCompleteWordAction didn't allow digits in word names.
+    - Added unit tests.
+    - Added unit tests for SyntaxTextArea and DocumentRange.
+    - .jshintrc files need their own highlighting since they allow EOL comments.
+    - Added unit tests for JavaScript, PHP and plain text scanners.
+    - Code folding was not enabled with specific instantiation pattern.
+    - Added unit tests for UnixShellTokenMaker.
+    - Fixed all doclint errors and some doclint warnings for folks compiling
+      with JDK 8. Only remaining warnings are from JFLex's skeleton file.
+    - Added first support for user variables to the SQL parser.
+    - Added support for within group expressions to the SQL parser, e.g.
+      ORACLE's LISTAGG function.
+    - Added support for inner with statements to the SQL parser.
+    - Improved interval expression support of the SQL parser.
+    - Added support for KEEP to the SQL parser.
+    - Added support for ILIKE to the SQL parser.
+    - Added support for LEFT/RIGHT as function names to the SQL parser.
+    - Added support for UPDATE OF table to the SQL parser.
+    - API changes due to grammar refactoring of the SQL parser.
+    - Added first support for PostgreSQL arrays to the SQL parser. Some quoted
+      identifier rules for SQL Server had to be changed in the SQL parser. 
+    - Added support for with recursive to the SQL parser.
+    - Support for ORACLE's old join syntax has been improved in the SQL parser.
+    - Added first support for numeric bind to the SQL parser.
+    - Added support for keywords as column names in CREATE TABLE statements to
+      the SQL parser.
+    - Included a huge amount of ORACLE test SQLs. There is much room to improve
+      support for the ORACLE special syntax.
+    - Upgraded Teradata JDBC driver 15.00.00.20 -> 15.10.00.05
+    - Upgraded itext library 5.5.4 -> 5.5.6
+    - Upgraded looks library 2.6.0 -> 2.8.0
+    - Upgraded poi library 3.10.1 -> 3.12
+    - Upgraded rhino library 1.7R4 -> 1.7.6
+
+0.23b (16/12/2014)
+    - Added Lisp syntax highlighting and code folding.
+    - This release fixes a performance problem when painting tokens with
+      background colors specified on OS X; token background color painting was
+      slow on OS X.
+    - Minor improvements to dark theme.
+    - Fixed the cursor problem after SyntaxTextArea.setMargin.
+    - Line numbers, code folds and marked occurrences now update appropriately
+      if an STA instance's document is switched out via setDocument\(\).
+    - Tokens don't need to specify &lt;font/&gt; tags in their HTML representations if
+      they are whitespace.
+    - Added a LanguageSupport Demo to more easily test layered highlights.
+    - Fixed exception in JavaOutlineTree.
+    - Improving comment.
+    - Fixed NPE in JavaScriptLanguageSupport tree.
+    - Added support for ORACLE collections to the SQL parser.
+    - Upgraded itext library 5.5.3 -> 5.5.4
+
+0.23a (25/11/2014)
+    - Added x86 assembly syntax highlighting.
+    - Added C++ syntax highlighting and code folding.
+    - Added C# syntax highlighting.
+    - Added D syntax highlighting.
+    - Added Dart syntax highlighting.
+    - Added JSON syntax highlighting and code folding.
+    - Added Visual Basic syntax highlighting.
+    - Added Windows batch syntax highlighting.
+    - Fixed an issue with the text editor: non-layered highlights for selection
+      caused an extra character to be painted as in 'selected' region.
+    - Added language-specific word selection/navigation.
+    - Better keyboard navigation on OS X.
+    - Allow ITokenMaker implementation from external .jar.
+    - C and C++ should treat '\e' as a valid escape sequence.
+    - JavaScript highlighting doesn't automatically close multi-line comments.
+    - Disallow font being set to size == 0.
+    - Clipboard History popup via Ctrl+Shift+V (Cmd+Shift+V on Mac).
+    - Moving selectAndPossiblyCenter\(\) to a public static method in
+      SyntaxUtilities so others can consume.
+    - Current line highlight not set if STA not yet visible.
+    - Minor documentation update.
+    - Use STA.markOccurencesColor in ErrorStrip instead of hardcoded value.
+    - Added the ability to programmatically change the parser delay.
+    - 'Matched bracket' highlight not updated if displayed when increasing or
+      decreasing font size.
+    - Silent exceptions when using left and right arrow keys in empty document
+      with code folding.
+    - Fixed off-by-one errors in ErrorStrip.
+    - Ensure 'go to member' window's tree has at least a very small top empty
+      border, to keep things looking nice.
+    - Going to text via 'Go to member' popup should call
+      selectAndPossiblyCenter\(\).
+    - Stack trace in JavaScriptOutlineTree.
+    - JS: Removing a few compiler warnings.
+    - XML: Very basic code completion for XML.
+    - XML simple code completion should not suggest attributes already specified
+      for an element.
+    - Added simple support for EXECUTE to the SQL parser.
+    - Improved support for select into clause of the SQL parser.
+    - Improved support for insert table using with clause of the SQL parser.
+    - Added support for "limit 0" and "limit null" clause to the SQL parser.
+    - Window functions of the SQL parser now allow simple expressions for
+      partition by. 
+    - Added support for create table as select syntax to the SQL parser.
+    - Added first simple support of PostgreSQL's JSON syntax to the SQL parser.
+    - Added support for returning for insert statements to the SQL parser.
+    - Added support for multitable update statements to the SQL parser.
+    - Added partial support for SQL Server 2012 and ORACLE 12c OFFSET ... FETCH
+      ... to the SQL parser.
+    - Added first support for *FOR UPDATE* to the SQL parser.
+    - Added support for PostgreSQL ANY - array syntax to the SQL parser.
+    - Introduced additional parameters for create table statements (deparser
+      extended) in the SQL parser.
+    - Upgraded Teradata JDBC driver 15.00.00.15 -> 15.00.00.20
+    - Upgraded poi library 3.10 -> 3.10.1
+    - Upgraded itext library 5.5.1 -> 5.5.3
+    - Upgraded joda-time library 2.3 -> 2.4
+
+0.22c (30/06/2014)
+    - Improvements to PHP syntax highlighting.
+    - In HTML and XML, "mark occurrences" should match tag names even when the
+      caret is in an attribute, not just when it is in the tag name itself.
+    - Java syntax highlighting updated for other Java 8 classes, interfaces and
+      enums.
+    - SQL: Matching opening/closing parens are now highlighted.
+    - Improvements to CSS code completion.
+    - Improvements to PHP code completion. Documentation for many functions is
+      now included.
+    - JavaScriptOutlineTree now understands basic JavaScript OO paradigms much
+      better.
+    - This release brings minor performance improvements to the spell checker.
+    - Added support for some keyword object names to the SQL parser.
+    - Added support for named primary keys to create table statements of the SQL
+      parser.
+    - Added adapter classes for visitor interfaces to the SQL parser to simplify
+      visitor usage.
+    - Added pivot support for subqueries to the SQL parser.
+    - Added Character Set support to the SQL parser.
+    - Added lax test utils to the SQL parser.
+    - Added some ORACLE test SQLs to the SQL parser.
+    - Improved COUNT(ALL expr) support of the SQL parser.
+    - Fixed "!=" support to not give "&lt;&gt;" while deparsing with the SQL parser.
+    - Fixed toString() for window elements of the SQL parser.
+    - Fixed several bugs.
+    - Upgraded itext library 5.5.0 -> 5.5.1
+
+0.22b (06/05/2014)
+    - Added the Python syntax highlighting.
+    - Added the NSIS syntax highlighting.
+    - Added the UNIX shell scripting language syntax highlighting.
+    - Added the Perl syntax highlighting.
+    - Added the Groovy syntax highlighting.
+    - Upgraded Teradata JDBC driver 14.10.00.26 -> 15.00.00.15
+
+0.22a (03/04/2014)
+    - Added the HTML syntax highlighting.
+    - Added the PHP syntax highlighting.
+    - Added the JSP syntax highlighting.
+
+0.21c (14/03/2014)
+    - Added the XML syntax highlighting.
+    - Added the CSS syntax highlighting.
+    - Whether or not curly braces denote code blocks is now handled on a
+      language-index level, not per ITokenMaker.
+    - Java syntax highlighting updated for Java 8 classes, interfaces and enums.
+    - The SearchEngine class now automatically selects the next match after a
+      Replace operation.
+    - The JavaScript language support can now use JSHint for its squiggle
+      underlining of errors and warnings. A .jshintrc file can be specified to
+      override the default JSHint behavior.
+    - Fixed several bugs.
+    - Upgraded forms library 1.7.2 -> 1.8.0
+    - Upgraded looks library 2.5.3 -> 2.6.0
+
+0.21b (27/02/2014)
+    - Added first multi-statements or script support to the SQL parser.
+    - Added backported window option from fork to analytic expression of the SQL
+      parser.
+    - Added NULLS FIRST and NULLS LAST to order by clause of the SQL parser.
+    - Improved parsing of top clause of the SQL parser.
+    - Improved support for multi-part names (SQL Server) of the SQL parser.
+    - Improved support for signed expressions of the SQL parser. The sign is
+      stored in the parse tree.
+    - Added CCSqlParserUtil.parseExpression to the SQL parser to parse a simple
+      expression. Now you can build expressions from a String like "a+b".
+    - Improved SelectUtils of the SQL parser to build simple select statements.
+    - Upgraded Teradata JDBC driver 14.10.00.17 -> 14.10.00.26
+    - Upgraded poi library 3.9 -> 3.10
+    - Upgraded itext library 5.4.5 -> 5.5.0
+
+0.21a (23/01/2014)
+    - Started a simple utility class for the SQL parser, SelectUtils, to collect
+      basic select modification tools:
+        o addExpression adds a new expression to the select list;
+        o addJoin adds a new join to the select.
+    - Added support for optional " AS " for aliases to the SQL parser.
+    - Added first support for ALTER TABLE statements to the SQL parser.
+    - Added support for PostgreSQL regular expression match operators to the SQL
+      parser.
+
+0.2c (27/12/2013)
+    - Added the C syntax highlighting.
+    - Fixed an issue with the Graphic Viewer ports.
+
+0.2b (23/12/2013)
+    - Added the JavaScript syntax highlighting.
+    - The user manual has been updated with the added capabilities.
+
+0.2a (11/12/2013)
+    - Added the Java syntax highlighting.
+    - Added the Outline view.
+    - Added the "Go to member" popup dialog. The preferred keystroke to bind
+      this action to is Ctrl+Shift+O (Cmd+Shift+O on Mac).
+    - Added the "TABS EMULATED BY SPACES" command to the "Edit" menu.
+    - The print margin is visible.
+    - Upgraded itext library 5.0.1 -> 5.4.5
+    - Upgraded forms library 1.0.7 -> 1.7.2
+    - Upgraded joda-time library 1.6.2 -> 2.3
+    - Upgraded looks library 2.2.1 -> 2.5.3
+    - Upgraded poi library 3.6 -> 3.9
+
+0.19c (26/11/2013)
+    - Added the "VIEW AS (SYNTAX HIGHLIGHTING)" command to the "View" menu.
+    - Added the "TOGGLE SPELL CHECKING" command to the "Edit" menu.
+    - Added the "FIND.." command to the "Search" menu.
+    - Added the "REPLACE.." command to the "Search" menu.
+    - Added the capability to open the URLs typed in the comments of the script.
+    - Added the error strip to the right of the text editor.
+
+0.19b (19/11/2013)
+    - Improvements in Clojure syntax highlighting.
+    - Fixed exception in certain scenarios when word wrap and code folding were
+      both enabled.
+    - Fixed rendering bug when visible whitespace was enabled.
+    - TextScrollPane now allows JLayer/JXLayer as its view.
+    - The translucent Find dialog has been replaced by the Find search bar.
+    - Added the "SHOW REPLACE SEARCH BAR" command to the "Edit" menu.
+    - Other minor bugs fixed.
+
+0.19a (31/10/2013)
+    - Added first support for ORACLE hierarchical queries to the SQL parser.
+
+0.18c (07/10/2013)
+    - Added support for MySQL truncate function to the SQL parser.
+    - Added support for PostgreSQL type **character varying** to the SQL parser.
+
+0.18b (26/09/2013)
+    - Painting performance improvements.
+    - Pretty major API changes; "Token" changed from a class to an interface
+      ("IToken"), etc..
+      This allowed for more aggressive caching of syntax highlighting
+      information and thus better performance.
+    - Improvements to Clojure syntax highlighting.
+    - Miscellaneous small bug fixes and changes.
+
+0.18a (06/09/2013)
+    - Added regexp (REGEXP) operator to the SQL parser.
+    - Added support for SELECT without FROM (e.g. "SELECT 1+2") to the SQL
+      parser.
+    - Moved parser from using StringBuffer to using StringBuilder.
+    - Added support for CAST expression to the SQL parser.
+    - Added support for modulo (a % b) to the SQL parser.
+    - Added support for brackets quotation to the SQL parser.
+    - Added support for NOT expr IS (expr IS NOT was already supported) to the
+      SQL parser.
+    - Added support for ORACLE (+) Join Syntax to the SQL parser.
+    - Added alias visitor to the SQL parser.
+    - Added connect visitor to the SQL parser.
+    - TableNamesFinder included in source of SQL parser.
+    - Added proper support for sets (union, intersect) to the SQL parser.
+    - Added support for extract(year from datetime-expr) to the SQL parser.
+    - Start implementation of analytical expressions in the SQL parser.
+    - Expansionpoint for additional letters included in the SQL parser.
+    - The user manual has been updated with the added capabilities.
+
+0.17c (22/07/2013)
+    - Added the Sankey nodes to the tool palette of the Graphic Viewer.
+    - The inspector of the Graphic Viewer is automatically displayed by
+      selecting a component.
+
+0.17b (23/05/2013)
+    - Various code editor fixes and performance improvements.
+
+0.17a (17/05/2013)
+    - setBracketMatchingEnabled(boolean) now checks for brackets "to the right"
+      of the caret if one is not found "to the left".
+    - Added API to create custom hyperlinks in SyntaxTextArea.
+    - Added "mark occurrences" support for XML. Currently just highlights the
+      tag name at the current caret position and its match.
+    - Fixed issue when auto-inserting spaces for tabs.
+    - Major refactoring of rendering code.
+    - "Traditional" selection rendering is now supported; that is, selected text
+      can now be rendered as syntax highlighted tokens with a "selection"
+      background (as it was previously), or as text as a single color with the
+      "selection" background (as standard text components do). See
+      SyntaxTextArea.setUseSelectedTextColor(boolean).
+    - Fixed performance issue in FoldingAwareIconRowHeader when it paints
+      "active regions".
+    - Added some new token types to better differentiate markup tokens from
+      "regular" language tokens. This allows for better syntax highlighting.
+    - Upgraded Teradata JDBC driver 14.00.00.30 -> 14.10.00.17
+
+0.16c (04/02/2013)
+    - Fixed an issue with SQLTokenMaker: the ZEROIFNULL keyword has been
+      categorized as a function.
+    - Upgraded Teradata JDBC driver 14.00.00.21 -> 14.00.00.30
+
+0.16b (23/01/2013)
+    - Make auto-complete related windows use Substance rendering when a
+      Substance Look and Feel is installed.
+    - The default transaction mode for new database connections is set to ANSI,
+      in order to avoid inadvertent data truncations.
+
+0.16a (10/01/2013)
+    - Added the "BIGINT", "CONTAINS", "LDIFF", "MEETS", "PERIOD", "PRECEDES",
+      "P_INTERSECT", "P_NORMALIZE", "RDIFF", "SUCCEEDS" and "UDT" keywords to
+      the Teradata reserved words.
+    - Fixed an issue with SQLTokenMaker.
+
+0.15c (31/12/2012)
+    - Added the auto-completion functionality.
+    - Added the "FANCY CELL RENDERING" command to the "View" menu.
+    - Added the "SHOW DESCRIPTION WINDOW" command to the "View" menu.
+    - Added the "FUNCTION PARAMETER ASSISTANCE" command to the "View" menu.
+
+0.15b (18/12/2012)
+    - Fixed an issue with CloseMarkupTagAction on non-QWERTY keyboards.
+
+0.15a (02/12/2012)
+    - Fixed the grid color of the results table on Windows XP / Vista, when
+      using the Windows Look and Feel.
+
+0.14c (25/11/2012)
+    - Allow tool tips to be specified for icons in IconRowHeader.
+    - Fixed an issue with CompleteMarkupTagAction and ToggleLineCommentAction
+      conflicting with each other only on *nix (Windows and OS X didn't have
+      this issue).
+    - Allow for non-ConfigurableCarets to be set via setCaret(), to allow for
+      Swing's "composed text" changes (hidden in private API).
+    - Fixed possible NPE in XmlTreeCellUI for environments where desktop AA
+      hints cannot be determined.
+    - Added the "TOGGLE CURRENT FOLD" command to the "Edit" menu and to the
+      contextual menu of the text editor.
+    - Added the "COLLAPSE ALL COMMENT FOLDS" command to the "Edit" menu and to
+      the contextual menu of the text editor.
+    - Added the "COLLAPSE ALL FOLDS" command to the "Edit" menu and to the
+      contextual menu of the text editor.
+    - Added the "EXPAND ALL FOLDS" command to the "Edit" menu and to the
+      contextual menu of the text editor.
+    - The user manual has been updated with the added capabilities.
+    - Added the "ACCESS" keyword to the Teradata reserved words.
+
+0.14b (09/11/2012)
+    - Added a translucent effect to the Find dialog (active only when supported
+      by the installed LaF).
+
+0.14a (08/11/2012)
+    - Added the "Save As Web Page" option to the "SAVE FILE" command of the
+      "File" menu.
+    - Fixed errors due to the maximum limit of responses exceeded.
+
+0.13c (24/10/2012)
+    - Added the "PRINT PREVIEW" command to the "File" menu.
+    - Upgraded Teradata JDBC driver 14.00.00.14 -> 14.00.00.21
+
+0.13b (11/09/2012)
+    - Fixed font rendering for Asian languages.
+    - Added the "TO UPPER CASE" command to the "Edit" menu.
+    - Added the "TO LOWER CASE" command to the "Edit" menu.
+    - Added the "PAINT MATCHED BRACKET PAIR" command to the "Edit" menu.
+
+0.13a (07/09/2012)
+    - Changed default font to Consolas on Windows Vista and 7.
+    - Decreased memory usage required for regex find and replace operations.
+    - Improved performance of Mark Occurrences, especially when there are lots
+      and lots of marked occurrences.
+    - Added a property so that, when bracket matching is enabled, you can choose
+      to have both brackets highlighted instead of just the "opposite" one.
+    - Fixed misaligned icons in row header when code folding is enabled.
+    - Fixed bug: FoldManager incorrectly auto-expanded deeply-nested folds for
+      some edits that did not affect those folds.
+    - Fixed bug: wrong initial width of line number margin when calling
+      Gutter#setLineNumberingStartIndex(int).
+    - GoToMemberWindow: Fixed occasional NPE.
+    - Fixed bug in TextEditorPane: clear undo stack and dirty state when
+      "loading" a new file.
+    - TextEditorPane: Now automatically scrolls to top of file on load().
+    - Fixed bug: NPE in DumbCompleteWordAction in some circumstances (whitespace
+      at beginning of file).
+    - TokenMakerFactory now allows user-defined TokenMakers to be loaded via
+      different ClassLoaders.
+    - Added the "INVERT CASE" command to the "Edit" menu.
+    - Added the compatibility with the Substance Look And Feels (Insubstantial
+      7.x).
+
+0.12c (28/05/2012)
+    - Added the "COPY AS RTF" command to the "Edit" menu.
+    - Added the status text to the initial Splash Screen.
+    - Upgraded Teradata JDBC driver 14.00.00.13 -> 14.00.00.14
+
+0.12b (27/05/2012)
+    - Added the "INCREASE FONT SIZES" command to the "Edit" menu.
+    - Added the "DECREASE FONT SIZES" command to the "Edit" menu.
+
+0.12a (26/05/2012)
+    - Added the "DATE/TIME" command to the "Edit" menu.
+    - Added the "INCREASE INDENTATION" command to the "Edit" menu.
+    - Added the "DECREASE INDENTATION" command to the "Edit" menu.
+
+0.11c (25/05/2012)
+    - Now you can install the 3rd Party Look And Feels defined in the file
+      "open_teradata_viewer_lookandfeels.xml"; this file is located in the user
+      home directory.
+
+0.11b (18/05/2012)
+    - Fixed issue with TextScrollPane.
+    - Fixed bug in CurlyFoldParser.
+    - The text editor now has anti-aliasing enabled by default.
+
+0.11a (16/05/2012)
+    - Added the animate bracket matching, current line highlight, bookmarks,
+      word wrap, themes for the text editor, ...
+      Navigate the "Edit" and the "Look & Feel" menus to see all the added
+      features.
+    - Fixed too large initial screen width on multiple monitors.
+    - Fixed a bug related to the search capability: after repeating some text
+      searches, if the user focused the editor after having found an occurrence
+      of the searched text, the visible portion of the SQL code wasn't the
+      expected one.
+
+0.1c (19/03/2012)
+    - Fixed the text retrieval of the DDL scripts: the returned text was
+      partially trimmed.
+    - The "SHOW OBJECT" commands have been grouped.
+    - Upgraded Teradata JDBC driver 14.00.00.12 -> 14.00.00.13
+
+0.1b (01/03/2012)
+    - Added the "SHOW MACRO" command to the "Schema Browser" menu.
+    - Added the "SHOW TABLE" command to the "Schema Browser" menu.
+    - Fixed a bug related to the "SHOW VIEW" command: the text was truncated to
+      12500 characters.
+    
+0.1a (20/02/2012)
+    - Fixed semicolons being cut off at the end of PL/SQL blocks.
+    - Fixed the mechanism that verifies the length of the name of the Teradata
+      objects.
+    - Upgraded Teradata JDBC driver 14.00.00.01 -> 14.00.00.12
+
+0.09c (17/10/2011)
+    - Fixed cropped menu items in Windows 7.
+    - Guaranteed compatibility with Java 7.
+    - Fixed occasional inability to open very large SQL files.
+
+0.09b (27/09/2011)
+    - Fixed a bug related to the selected column index of the result set during
+      the update process of the Teradata database.
+    - Upgraded Teradata JDBC driver 13.10.00.18 -> 14.00.00.01
+
+0.09a (22/09/2011)
+    - Some actions have been grouped.
+    - Fixed a bug related to the "LOB IMPORT" and "LOB PASTE" commands.
+
+0.08c (21/09/2011)
+    - Added the "EXPLAIN REQUEST" command; the corresponding command button has
+      been installed on the "Schema Browser" menu.
+    - Fixed a bug related to the lack of JAR files in the plugins directory;
+      despite the absence of JAR files (JDBC driver included) in the plugins
+      directory, you can run the application.
+
+0.08b (20/09/2011)
+    - Added the "COMMIT" command; the corresponding command button has been
+      installed on the tool bar and on the "Connection" menu.
+    - Added the "ROLLBACK" command; the corresponding command button has been
+      installed on the tool bar and on the "Connection" menu.
+
+0.08a (19/09/2011)
+    - Added the "COPY" command button to the tool bar.
+    - Added the "CUT" command button to the tool bar.
+    - Added the "PASTE" command button to the tool bar.
+    - Fixed a bug related to the edit actions. These actions were generated by
+      the default editor kit, therefore when they were invoked, they acted on
+      the focused text editor. Now these operations act solely on the SQL
+      editor.
+
+0.07c (15/09/2011)
+    - Fixed a bug related to the execution of the SQL queries: sometimes, with
+      the execution of different "SELECT" statements, an error occured.
+
+0.07b (31/08/2011)
+    - Added the capability to manage multiple plugins.
+
+0.07a (17/08/2011)
+    - The proxy password is encrypted.
+    - Upgraded Teradata JDBC driver 13.00.00.06 -> 13.10.00.18
+    - Fixed a bug related to the animated assistant: once the animated assistant
+      appeared, an infinite loop of invocations to the repaint method begun.
+
+0.06c (28/07/2011)
+    - Added the update checker.
+
+0.06b (28/07/2011)
+    - The redrawing of the main frame has been enhanced with the animated
+      assistant activated.
+
+0.06a (26/07/2011)
+    - The animated assistant is disabled by default.
+    - The table sorter repaints the result set also with the animated assistant
+      activated.
+
+0.05c (25/07/2011)
+    - Added the "Insert" action and the suited menu voice.
+    - Added the "Delete" action and the suited menu voice.
+    - Added the "Duplicate" action and the suited menu voice.
+    - The user manual has been updated with the added capabilities.
+
+0.05b (25/07/2011)
+    - Added some animated assistants.
+    - Updated the "Connection Panel" dialog screenshot in the user manual.
+
+0.05a (21/07/2011)
+    - Added an animated assistant that is shown while a process is
+      running.
+    - The "SHOW RECORD" command can be perfomed only if a record has been
+      selected.
+    - Updated the "Edit Connection" dialog screenshot in the user manual.
+
+0.04c (19/07/2011)
+    - Added the user and password text fields for connections that don't use the
+      LDAP logging mechanism. 
+    - Fixed a bug related to the "EDIT DRIVERS" command. If a JDBC driver was
+      not found and the user closed the drivers dialog box, the returned
+      response was causing an error. Now this situation is suitably managed.
+
+0.04b (13/07/2011)
+    - Management of plugins has been improved.
+    - Upgraded forms library 1.0.3 -> 1.0.7
+    - Upgraded looks library 2.0.2 -> 2.2.1
+
+0.04a (05/07/2011)
+    - Added the "Liquid" LaF.
+    - Removed an unused library.
+
+0.03c (01/07/2011)
+    - Fixed a bug related to the "SHOW VIEW" command. When the command was
+      performed on an object that is not a view, the returned resultset was in
+      a null record. Now this situation is suitably managed.
+
+0.03b (29/06/2011)
+    - Added the full-screen mode. Added the "Full Screen" menu voice to the
+      "View" menu.
+
+0.03a (27/06/2011)
+    - Added the capability to install other JDBC drivers at Runtime. Added the
+      "Drivers" menu voice to the "Schema Browser" menu.
+
+0.02c (22/06/2011)
+    - Added support for plug-ins.
+
+0.02b (21/06/2011)
+    - Added the historicization of the queries.
+
+0.02a (20/06/2011)
+    - The driver is dynamically installed.
+    - The connection details are shown when an exception occurs.
+    - Added the capability to store multiple connections.
+    - Added the capability to store bookmarks.
+
+0.01c (17/06/2011)
+    - Added the "RUN SCRIPT", "OPEN FILE" and "SAVE FILE" command buttons to the
+      application toolbar.
+    - The memory monitor component has been replaced by the application status
+      bar that allows the manual start of the Garbage Collector.
+
+0.01b (16/06/2011)
+    - The user manual has been updated with the added capabilities.
+    - Added the "Write File" function. The "SAVE FILE" command can be found in
+      the "File" menu.
+    - Added the "Open File" function. The "OPEN FILE" command can be found in
+      the "File" menu.
+
+0.01a (14/06/2011)
+    - First release.

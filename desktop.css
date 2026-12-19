@@ -1,0 +1,1384 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Open Teradata Viewer — Desktop Enhancement (≥861 px)
+   A 2026 redesign: glassmorphism, smooth reveals, rich motion.
+   Everything lives inside @media (min-width:861px) so mobile stays
+   completely untouched.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ---------- Design tokens ---------- */
+@media (min-width:861px) {
+.otvm-el { display: none; }
+:root {
+  --ink:   #0B1F36;
+  --steel: #4682B4;
+  --sky:   #64B9FF;
+  --mist:  #EEF5FB;
+  --card:  #ffffff;
+  --txt:   #14263A;
+  --bg:    #f0f5fa;
+  --ease:  cubic-bezier(.22,1,.36,1);
+  --ease-out: cubic-bezier(.16,1,.3,1);
+  --radius: 18px;
+  --glow:  0 8px 32px rgba(11,31,54,.12);
+}
+
+/* ---------- RESET & BASE ---------- */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;
+  color: var(--txt);
+  background: var(--bg) !important;
+  margin: 0;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ================================================================
+   HEADER — frosted glass, sticky
+   ================================================================ */
+#header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,.72) !important;
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  border-bottom: 1px solid rgba(70,130,180,.15);
+  box-shadow: 0 1px 24px rgba(11,31,54,.06);
+  transition: box-shadow .4s var(--ease), background .4s;
+}
+#header.scrolled {
+  background: rgba(255,255,255,.92) !important;
+  box-shadow: 0 4px 32px rgba(11,31,54,.10);
+}
+
+/* logo container */
+#title {
+  width: 1080px;
+  max-width: calc(100% - 40px);
+  height: 68px;
+  margin: 0 auto;
+  background-position: left center;
+  background-size: auto 49px;
+  transition: opacity .3s;
+}
+
+/* nav bar */
+#menu {
+  width: 1080px;
+  max-width: calc(100% - 40px);
+  margin: 0 auto;
+  padding: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: transparent; /* hides the pipe separators */
+}
+#menu a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  transition: color .25s, background .25s, transform .25s var(--ease);
+}
+#menu a.header {
+  color: var(--steel) !important;
+  background: transparent;
+}
+#menu a.header:hover {
+  color: var(--ink) !important;
+  background: rgba(70,130,180,.10);
+  transform: translateY(-1px);
+}
+#menu a.headerselected {
+  color: #fff !important;
+  background: linear-gradient(135deg, var(--steel), var(--sky)) !important;
+  box-shadow: 0 4px 14px rgba(70,130,180,.35);
+}
+
+/* ================================================================
+   HERO SECTION (desktop, injected by desktop.js on About pages)
+   ================================================================ */
+.dtk-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 80px 0 90px;
+  background: var(--ink);
+  color: #fff;
+}
+.dtk-hero::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(45% 45% at 25% 35%, rgba(70,130,180,.55), transparent 70%),
+    radial-gradient(38% 38% at 75% 65%, rgba(100,185,255,.35), transparent 70%),
+    radial-gradient(30% 30% at 55% 20%, rgba(30,80,140,.25), transparent 60%);
+  filter: blur(50px);
+  animation: dtk-aurora 16s ease-in-out infinite alternate;
+}
+@keyframes dtk-aurora {
+  0%   { transform: translate3d(0,0,0) scale(1) rotate(0deg); }
+  50%  { transform: translate3d(5%,3%,0) scale(1.12) rotate(2deg); }
+  100% { transform: translate3d(-3%,6%,0) scale(1.06) rotate(-1deg); }
+}
+/* floating orbs */
+.dtk-hero::after {
+  content: "";
+  position: absolute;
+  width: 500px; height: 500px;
+  right: -100px; top: -100px;
+  background: radial-gradient(circle, rgba(100,185,255,.12), transparent 70%);
+  border-radius: 50%;
+  animation: dtk-float 10s ease-in-out infinite alternate;
+}
+@keyframes dtk-float {
+  to { transform: translate(-80px, 60px) scale(1.2); }
+}
+
+.dtk-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.dtk-hero-text h1 {
+  margin: 0 0 20px;
+  font-size: clamp(42px, 4vw, 60px);
+  font-weight: 900;
+  letter-spacing: -.04em;
+  line-height: 1.05;
+  background: linear-gradient(135deg, #fff 30%, var(--sky));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.dtk-hero-text p {
+  margin: 0 0 32px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: #b0ceeb;
+  max-width: 480px;
+}
+.dtk-hero-actions {
+  display: flex;
+  gap: 14px;
+}
+.dtk-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  transition: transform .3s var(--ease), box-shadow .3s;
+  cursor: pointer;
+  border: none;
+}
+.dtk-btn:hover { transform: translateY(-2px); }
+.dtk-btn:active { transform: scale(.97); }
+.dtk-btn.primary {
+  background: linear-gradient(135deg, var(--sky), var(--steel));
+  color: var(--ink);
+  box-shadow: 0 8px 28px rgba(70,130,180,.4);
+}
+.dtk-btn.primary:hover {
+  background: linear-gradient(135deg, #7ec8ff, #5595ca);
+  color: var(--ink);
+  box-shadow: 0 12px 40px rgba(70,130,180,.55);
+}
+.dtk-btn.secondary {
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.2);
+  backdrop-filter: blur(8px);
+}
+.dtk-btn.secondary:hover {
+  background: rgba(255,255,255,.16);
+  border-color: rgba(255,255,255,.35);
+}
+
+/* Terminal widget in hero */
+.dtk-terminal {
+  position: relative;
+  border-radius: 16px;
+  background: rgba(7,22,42,.85);
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+.dtk-terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 14px 18px;
+  background: rgba(255,255,255,.04);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.dtk-terminal-dot {
+  width: 11px; height: 11px;
+  border-radius: 50%;
+}
+.dtk-terminal-dot:nth-child(1) { background: #ff5f57; }
+.dtk-terminal-dot:nth-child(2) { background: #febc2e; }
+.dtk-terminal-dot:nth-child(3) { background: #28c840; }
+.dtk-terminal-body {
+  padding: 24px;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #d6eafc;
+  min-height: 180px;
+}
+.dtk-terminal-body .prompt { color: var(--sky); font-weight: 600; }
+.dtk-terminal-body .keyword { color: #7dd3fc; font-weight: 600; }
+.dtk-terminal-body .cursor {
+  display: inline-block;
+  width: 8px; height: 18px;
+  background: var(--sky);
+  margin-left: 2px;
+  vertical-align: -3px;
+  animation: dtk-blink 1s steps(2) infinite;
+}
+@keyframes dtk-blink { 50% { opacity: 0; } }
+
+/* result rows */
+.dtk-rows {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+.dtk-rows i {
+  display: block;
+  height: 8px;
+  width: var(--w);
+  border-radius: 4px;
+  background: linear-gradient(90deg, #16436e, var(--steel) 50%, #16436e) 0 0/200% 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .8s var(--ease) calc(var(--i) * .08s);
+  animation: dtk-shimmer 2.6s linear infinite;
+}
+.dtk-terminal.run .dtk-rows i { transform: scaleX(1); }
+@keyframes dtk-shimmer { to { background-position: -200% 0; } }
+
+/* ================================================================
+   CONTENT AREA
+   ================================================================ */
+#content {
+  width: 1080px !important;
+  max-width: calc(100% - 80px);
+  margin: 0 auto;
+  padding: 50px 40px 80px !important;
+  border-right: none !important;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* links */
+#content a:not(.dtk-btn):not(.dtk-dl-card):not(.dtk-link-card) {
+  color: var(--steel);
+  text-decoration: none;
+  background-image: linear-gradient(var(--sky), var(--sky));
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+  background-position: left bottom;
+  transition: background-size .4s var(--ease), color .3s;
+}
+#content a:not(.dtk-btn):not(.dtk-dl-card):not(.dtk-link-card):hover {
+  color: var(--ink);
+  background-size: 100% 2px;
+}
+
+/* headings */
+#content h4 {
+  position: relative;
+  margin: 48px 0 16px;
+  padding: 0 0 0 20px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.35;
+  color: var(--ink);
+  scroll-margin-top: 150px;
+}
+#content a[name],
+#content a[id] {
+  scroll-margin-top: 150px;
+}
+#content h4::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 4px;
+  width: 4px;
+  height: calc(100% - 8px);
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--steel), var(--sky));
+}
+
+/* preformatted blocks */
+#content pre {
+  margin: 16px 0;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #d6eafc;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13.5px;
+  line-height: 1.7;
+  border: 1px solid rgba(70,130,180,.15);
+  overflow-x: auto;
+  box-shadow: 0 4px 20px rgba(11,31,54,.08);
+}
+#content pre .s2  { font-style: italic; color: #7ee787; }
+#content pre .s6  { font-weight: 600; color: #79c0ff; }
+#content pre .s13 { color: #ff7b72; }
+#content pre .s20 { color: #d6eafc; }
+#content pre .s21 { color: #8b949e; }
+#content pre .s22 { color: #ffa657; }
+#content pre .s23 { color: #79c0ff; }
+
+/* tables */
+#content table {
+  width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
+  margin: 20px 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 14px;
+  box-shadow: var(--glow);
+  border: 1px solid rgba(70,130,180,.15);
+}
+#content table th,
+#content table td {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  vertical-align: top;
+}
+#content table th:first-child,
+#content table td:first-child {
+  width: 17%;
+}
+#content table th {
+  background: var(--ink);
+  color: #fff;
+  padding: 14px 18px;
+  text-align: left;
+  font-weight: 600;
+}
+#content table td {
+  padding: 12px 18px;
+  background: var(--card);
+  border-bottom: 1px solid rgba(70,130,180,.08);
+}
+#content table tr:hover td {
+  background: var(--mist);
+}
+
+/* images in content */
+#content img {
+  border-radius: 12px;
+  transition: transform .4s var(--ease), box-shadow .4s;
+}
+#content img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 30px rgba(11,31,54,.15);
+}
+
+/* badge 100% free */
+#content img[src*="sp100free"] {
+  border-radius: 12px;
+  transition: transform .4s var(--ease);
+}
+
+/* ================================================================
+   SCROLL REVEAL ANIMATION
+   ================================================================ */
+.dtk-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity .7s var(--ease-out), transform .8s var(--ease-out);
+}
+.dtk-reveal.dtk-visible {
+  opacity: 1;
+  transform: none;
+}
+/* staggered children */
+.dtk-reveal-child {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .6s var(--ease-out), transform .7s var(--ease-out);
+}
+.dtk-reveal-child.dtk-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ================================================================
+   FEATURES PAGE — icon cards grid
+   ================================================================ */
+.dtk-features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  margin: 32px 0;
+}
+.dtk-feature-card {
+  position: relative;
+  padding: 32px 28px;
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid rgba(70,130,180,.10);
+  box-shadow: 0 4px 20px rgba(11,31,54,.06);
+  transition: transform .35s var(--ease), box-shadow .35s, border-color .35s;
+  overflow: hidden;
+}
+.dtk-feature-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--steel), var(--sky));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .5s var(--ease);
+}
+.dtk-feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(11,31,54,.12);
+  border-color: rgba(70,130,180,.25);
+}
+.dtk-feature-card:hover::before {
+  transform: scaleX(1);
+}
+.dtk-feature-card .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(70,130,180,.12), rgba(100,185,255,.08));
+  margin-bottom: 16px;
+  font-size: 22px;
+}
+.dtk-feature-card h4 {
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+  font-size: 18px !important;
+}
+.dtk-feature-card h4::before { display: none !important; }
+.dtk-feature-card p {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #5a7a98;
+}
+.dtk-feature-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* ================================================================
+   DOWNLOAD PAGE — OS cards
+   ================================================================ */
+.dtk-dl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  margin: 24px 0;
+}
+.dtk-dl-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 24px;
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid rgba(70,130,180,.10);
+  box-shadow: 0 4px 16px rgba(11,31,54,.06);
+  text-decoration: none !important;
+  color: var(--txt) !important;
+  font-weight: 600;
+  transition: transform .3s var(--ease), box-shadow .3s, border-color .3s;
+}
+.dtk-dl-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(11,31,54,.12);
+  border-color: var(--steel);
+  background-size: 0 !important;
+}
+.dtk-dl-card img {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+}
+.dtk-dl-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.dtk-dl-icons img {
+  width: 28px; height: 28px;
+}
+.dtk-dl-card .arrow {
+  margin-left: auto;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity .3s, transform .3s var(--ease);
+  font-size: 18px;
+  color: var(--steel);
+}
+.dtk-dl-card:hover .arrow {
+  opacity: 1;
+  transform: none;
+}
+
+/* ================================================================
+   SCREENSHOTS PAGE — masonry-like grid with lightbox
+   ================================================================ */
+.accordian {
+  width: 100% !important;
+  height: auto !important;
+  margin: 40px auto !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+.accordian ul {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 24px;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+  float: none !important;
+}
+.accordian ul li,
+.accordian ul:hover li,
+.accordian ul li:hover {
+  position: relative;
+  display: block !important;
+  width: auto !important;
+  float: none !important;
+  border: none !important;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--glow) !important;
+  transition: transform .4s var(--ease), box-shadow .4s !important;
+  cursor: pointer;
+}
+.accordian ul li:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 16px 48px rgba(11,31,54,.18) !important;
+}
+.accordian li img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  transition: transform .6s var(--ease);
+}
+.accordian li:hover img {
+  transform: scale(1.04);
+}
+.image_title {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 2;
+  width: auto !important;
+  padding: 0;
+  background: linear-gradient(transparent, rgba(11,31,54,.88)) !important;
+  transform: translateY(100%);
+  transition: transform .4s var(--ease);
+}
+.accordian li:hover .image_title {
+  transform: none;
+}
+.image_title a {
+  display: block;
+  padding: 40px 20px 18px !important;
+  color: #fff;
+  font-size: 14px !important;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Desktop lightbox */
+.dtk-lightbox {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  box-sizing: border-box;
+  padding: 72px 84px 80px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7,22,42,.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .4s var(--ease), visibility 0s .4s;
+  cursor: zoom-out;
+}
+.dtk-lightbox.active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .4s var(--ease);
+}
+.dtk-lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.5);
+  transform: scale(.85);
+  transition: opacity .3s, transform .5s var(--ease);
+}
+.dtk-lightbox.active img {
+  transform: none;
+}
+.dtk-lightbox-close {
+  position: absolute;
+  top: 24px; right: 28px;
+  width: 48px; height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255,255,255,.12);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .25s, transform .25s var(--ease);
+}
+.dtk-lightbox-close:hover {
+  background: rgba(255,255,255,.22);
+  transform: rotate(90deg);
+}
+.dtk-lightbox-caption {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.10);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  max-width: 80vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dtk-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+  width: 48px; height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255,255,255,.10);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .25s, transform .25s var(--ease), opacity .25s;
+}
+.dtk-lightbox-nav:hover {
+  background: rgba(255,255,255,.22);
+}
+.dtk-lightbox-nav:disabled {
+  opacity: .25;
+  cursor: default;
+  pointer-events: none;
+}
+.dtk-lightbox-nav.prev { left: 20px; }
+.dtk-lightbox-nav.next { right: 20px; }
+
+/* ================================================================
+   PLUGINS PAGE — image mask effect (modernized)
+   ================================================================ */
+.img {
+  transform: none !important;
+  float: none !important;
+  margin: 24px 0 !important;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--glow);
+  transition: transform .4s var(--ease), box-shadow .4s;
+}
+.img:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 16px 48px rgba(11,31,54,.15) !important;
+}
+.img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: none !important;
+  padding: 0 !important;
+  transition: transform .6s var(--ease);
+}
+.img:hover img {
+  transform: scale(1.03);
+}
+.img .mask {
+  display: none !important;
+}
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+#footer {
+  width: 1080px !important;
+  max-width: calc(100% - 80px);
+  margin: 0 auto;
+  padding: 24px 0;
+  border-top: 1px solid rgba(70,130,180,.15) !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#footerleft {
+  border: none !important;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.footer-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--steel);
+  background: rgba(70,130,180,.08);
+  border: 1px solid rgba(70,130,180,.18);
+  text-decoration: none;
+  transition: background .25s, color .25s, border-color .25s;
+}
+.footer-github:hover {
+  background: rgba(70,130,180,.16);
+  color: var(--ink);
+  border-color: rgba(70,130,180,.35);
+}
+#footerright {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 13px;
+  color: #8aa4ba;
+}
+#footerright a {
+  color: var(--steel);
+  text-decoration: none;
+  transition: color .25s;
+}
+#footerright a:hover {
+  color: var(--ink);
+}
+
+/* ================================================================
+   SMOOTH PAGE ENTRANCE
+   ================================================================ */
+@keyframes dtk-page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+body {
+  animation: dtk-page-in .5s var(--ease-out) both;
+}
+
+/* ================================================================
+   SCROLL PROGRESS BAR
+   ================================================================ */
+.dtk-progress {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 200;
+  background: transparent;
+  pointer-events: none;
+}
+.dtk-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--steel), var(--sky));
+  border-radius: 0 2px 2px 0;
+  transition: width .15s linear;
+}
+
+/* ================================================================
+   BACK TO TOP BUTTON
+   ================================================================ */
+.dtk-top {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 90;
+  width: 48px; height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--steel), var(--sky));
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(70,130,180,.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .4s, transform .4s var(--ease), background .25s;
+  pointer-events: none;
+}
+.dtk-top.visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.dtk-top:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(70,130,180,.45);
+}
+
+/* ================================================================
+   TOOLTIP STYLE FOR NAV
+   ================================================================ */
+#menu a::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: var(--sky);
+  border-radius: 1px;
+  transform: translateX(-50%);
+  transition: width .3s var(--ease);
+}
+#menu a.header:hover::after {
+  width: 60%;
+}
+
+/* ================================================================
+   HERO BADGE
+   ================================================================ */
+.dtk-hero-badge {
+  display: inline-block;
+  padding: 6px 18px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: rgba(100,185,255,.12);
+  border: 1px solid rgba(100,185,255,.20);
+  color: var(--sky);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+
+/* ================================================================
+   TERMINAL TITLE
+   ================================================================ */
+.dtk-terminal-title {
+  margin-left: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,.45);
+  font-family: 'Inter', system-ui, sans-serif;
+  letter-spacing: .01em;
+}
+
+/* ================================================================
+   PAGE HEADER (Features, Download, etc.)
+   ================================================================ */
+.dtk-page-header {
+  margin-bottom: 12px;
+}
+.dtk-page-title {
+  margin: 0 0 8px;
+  font-size: clamp(32px, 3vw, 44px);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--ink) 40%, var(--steel));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.dtk-page-subtitle {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #5a7a98;
+  max-width: 520px;
+}
+
+/* ================================================================
+   LIGHTBOX COUNTER
+   ================================================================ */
+.dtk-lightbox-counter {
+  position: absolute;
+  top: 32px;
+  left: 28px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  backdrop-filter: blur(10px);
+  color: rgba(255,255,255,.7);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ================================================================
+   ABOUT PAGE CONTENT CARD
+   ================================================================ */
+.dtk-about-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid rgba(70,130,180,.08);
+  padding: 40px 48px;
+  box-shadow: 0 4px 24px rgba(11,31,54,.06);
+  margin: 40px 0;
+}
+.dtk-about-card p {
+  margin: 0 0 16px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--txt);
+}
+.dtk-about-card p:last-child {
+  margin-bottom: 0;
+}
+.dtk-about-card .dtk-badge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(70,130,180,.10);
+}
+.dtk-about-card .dtk-badge-wrap img {
+  border-radius: 12px;
+  transition: transform .4s var(--ease);
+}
+.dtk-about-card .dtk-badge-wrap img:hover {
+  transform: scale(1.05);
+}
+
+/* ================================================================
+   HR SEPARATOR STYLES
+   ================================================================ */
+#content hr {
+  border: none;
+  height: 1px;
+  margin: 40px 0;
+  background: linear-gradient(90deg, transparent, rgba(70,130,180,.25), transparent);
+}
+
+/* ================================================================
+   PLUGINS — download link styling
+   ================================================================ */
+.dtk-plugin-section {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid rgba(70,130,180,.08);
+  padding: 32px 36px;
+  margin: 24px 0;
+  box-shadow: 0 4px 16px rgba(11,31,54,.05);
+  transition: transform .35s var(--ease), box-shadow .35s;
+}
+.dtk-plugin-section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(11,31,54,.10);
+}
+
+/* ================================================================
+   MANUAL PAGE — keyboard shortcuts styling
+   ================================================================ */
+div.shortcut {
+  display: inline-block;
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--steel);
+  background: var(--card);
+  padding: 4px 10px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(70,130,180,.18);
+}
+
+/* ================================================================
+   LINKS PAGE — card grid
+   ================================================================ */
+.dtk-links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.dtk-link-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid rgba(70,130,180,.10);
+  box-shadow: 0 4px 16px rgba(11,31,54,.05);
+  text-decoration: none !important;
+  color: var(--txt) !important;
+  transition: transform .3s var(--ease), box-shadow .3s, border-color .3s;
+}
+.dtk-link-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(11,31,54,.12);
+  border-color: var(--steel);
+  background-size: 0 !important;
+}
+.dtk-link-card .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px; height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(70,130,180,.12), rgba(100,185,255,.08));
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.dtk-link-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.dtk-link-name {
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dtk-link-url {
+  font-size: 12px;
+  color: #8aa4ba;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dtk-link-card .arrow {
+  margin-left: auto;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity .3s, transform .3s var(--ease);
+  font-size: 18px;
+  color: var(--steel);
+  flex-shrink: 0;
+}
+.dtk-link-card:hover .arrow {
+  opacity: 1;
+  transform: none;
+}
+
+/* ================================================================
+   MANUAL PAGE — Table of Contents
+   ================================================================ */
+.dtk-toc {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid rgba(70,130,180,.08);
+  padding: 24px 28px;
+  margin: 24px 0 40px;
+  box-shadow: 0 4px 16px rgba(11,31,54,.05);
+}
+.dtk-toc h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -.01em;
+}
+.dtk-toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 6px 24px;
+}
+.dtk-toc li {
+  line-height: 1.6;
+}
+.dtk-toc a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--steel) !important;
+  text-decoration: none;
+  transition: background .25s, color .25s, transform .25s var(--ease);
+  background-size: 0 !important;
+}
+.dtk-toc a:hover {
+  background: rgba(70,130,180,.08);
+  color: var(--ink) !important;
+  transform: translateX(3px);
+}
+.dtk-toc a::before {
+  content: "›";
+  color: var(--sky);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.dtk-toc-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px 28px;
+}
+.dtk-toc-group h5 {
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(70,130,180,.12);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #5a7a98;
+}
+.dtk-toc-group ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dtk-toc-group a img {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* ================================================================
+   CHANGELOG PAGE — Search bar
+   ================================================================ */
+.dtk-search-bar {
+  margin: 16px 0 24px;
+}
+.dtk-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.dtk-search-input {
+  width: 100%;
+  padding: 14px 48px 14px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(70,130,180,.18);
+  background: var(--card);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  color: var(--txt);
+  outline: none;
+  box-shadow: 0 2px 12px rgba(11,31,54,.04);
+  transition: border-color .3s, box-shadow .3s;
+  box-sizing: border-box;
+}
+.dtk-search-input:focus {
+  border-color: var(--steel);
+  box-shadow: 0 4px 20px rgba(70,130,180,.15);
+}
+.dtk-search-input::placeholder {
+  color: #a0b8cc;
+}
+.dtk-search-clear {
+  position: absolute;
+  right: 12px;
+  width: 28px; height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(70,130,180,.12);
+  color: var(--steel);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s, color .2s;
+}
+.dtk-search-clear.visible {
+  display: flex;
+}
+.dtk-search-clear:hover {
+  background: var(--steel);
+  color: #fff;
+}
+.dtk-search-meta {
+  margin: 8px 0 0 18px;
+  font-size: 13px;
+  color: #5a7a98;
+}
+.dtk-changelog-actions {
+  margin-top: 16px;
+}
+
+/* ================================================================
+   LICENSE PAGE — styled card wrapper
+   ================================================================ */
+.dtk-license-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid rgba(70,130,180,.08);
+  padding: 40px 48px;
+  margin: 0;
+  box-shadow: 0 4px 24px rgba(11,31,54,.06);
+}
+.dtk-license-card h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+.dtk-license-card h3:first-child {
+  margin-top: 0;
+}
+.dtk-license-card h4 {
+  font-size: 18px !important;
+  margin-top: 28px !important;
+}
+.dtk-license-card p {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--txt);
+}
+
+/* ================================================================
+   PLUGIN PAGE — Plugin image & actions modernized
+   ================================================================ */
+.dtk-plugin-section h4 {
+  margin: 0 0 12px !important;
+}
+.dtk-plugin-img img {
+  display: block;
+  max-width: min(100%, 480px);
+  max-height: 340px;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  margin: 16px 0;
+  box-shadow: 0 4px 20px rgba(11,31,54,.08);
+  transition: transform .4s var(--ease), box-shadow .4s;
+}
+.dtk-plugin-img img:hover {
+  transform: scale(1.015);
+  box-shadow: 0 12px 36px rgba(11,31,54,.12);
+}
+.dtk-plugin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.dtk-btn.ghost {
+  background: var(--mist);
+  color: var(--steel) !important;
+  border: 1px solid rgba(70,130,180,.22);
+}
+.dtk-btn.ghost:hover {
+  background: rgba(70,130,180,.14);
+  color: var(--ink) !important;
+}
+.dtk-install-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+.dtk-install-item {
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--mist);
+  border: 1px solid rgba(70,130,180,.12);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+.dtk-install-item strong {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+/* ================================================================
+   SCREENSHOTS PAGE — wrapper matching #content width
+   ================================================================ */
+.dtk-screenshots-wrap {
+  width: 1080px;
+  max-width: calc(100% - 80px);
+  margin: 0 auto;
+  padding: 50px 40px 80px;
+}
+
+/* ================================================================
+   prefers-reduced-motion
+   ================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+} /* end @media (min-width:861px) */

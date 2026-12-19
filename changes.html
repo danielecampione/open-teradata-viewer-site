@@ -1,0 +1,296 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <meta name="author" content="Daniele Campione" />
+    <meta name="description" content="Changelog of Open Teradata Viewer. A database editor, suitable as front-end for your Teradata relational database." />
+    <meta name="keywords" content="open teradata viewer,teradata,java,jdbc,database,gui,front-end,tool,edit,editing,reporting,synchronization,blob,clob" />
+    <link rel="shortcut icon" href="images/favicon.ico" />
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B1F36" />
+    <link rel="stylesheet" type="text/css" href="mobile.css" media="(max-width:860px)" />
+    <link rel="stylesheet" type="text/css" href="desktop.css" media="(min-width:861px)" />
+    <script type="text/javascript" src="mobile.js" defer="defer"></script>
+    <script type="text/javascript" src="desktop.js" defer="defer"></script>
+    <title>
+      Open Teradata Viewer - Changelog
+    </title>
+  </head>
+  <body>
+    <div id="header">
+      <div id="title">
+      </div>
+      <div id="menu">
+        <a class="header" href="index-2.html">About</a> | <a class="header" href="features.html">Features</a> | <a class="header" href="screenshots.html">Screenshots</a> | <a class="header" href="download.html">Download</a> | <a class="headerselected" href="changes.html">Changelog</a> | <a class="header" href="plugins.html">Plugins</a> | <a class="header" href="manual.html">Manual</a> | <a class="header" href="links.html">Links</a>
+      </div>
+    </div>
+    <div id="content">
+      <p class="changelog-download"><a href="changes.txt" download="changes.txt">Download full changelog (changes.txt)</a></p>
+      <pre>
+0.4a (02/12/2026)
+    - Added Hungarian (hu) language support to the UI internationalization.
+    - The editor now has tabs. Each one holds a document: a dedicated class
+      groups its text area, scroll pane, source tree and auto-completion, and
+      the document has its own file, text, syntax, query and results, and the
+      table showing them, instead of one set shared by the whole application.
+      The results shown below the editor are the ones of the current tab. The
+      settings of the editor (theme, font size, line wrapping, line numbers,
+      auto-completion options, spell checking, ...) are applied to all the
+      tabs instead of only the current one, so a new tab starts with the same
+      settings as the others. A new tab is opened from the File menu or with
+      Ctrl+N, and closed with its close button, the middle mouse button, the
+      File menu or Ctrl+W (a tab with some text asks for confirmation first).
+      The tabs cannot be changed while an action, like a query, is being
+      executed.
+    - Disconnecting from the database now releases the results of all the
+      tabs.
+    - Files are now opened in a tab of their own, or in the empty tab that is
+      shown, and a file that is already open is not opened twice: its tab is
+      shown.
+    - The tab of a document whose text has been changed is marked with an
+      asterisk, and closing it asks whether to save the changes. Saving the
+      whole text of a tab makes it the document of that file.
+    - The occurrences marked by a search ("Mark All") now follow the tab that
+      is shown: they are removed from the tab that has been left and marked in
+      the new one.
+    - The text of a file that has just been opened cannot be undone anymore,
+      so that undoing does not empty its tab.
+    - Closing the application now asks, for each tab whose text has been
+      changed, whether to save it, and the application stays open if the user
+      gives up.
+    - The tabs have a menu with the commands to close the tab, the other tabs
+      and all the tabs. The File menu has the commands to close all the tabs
+      (Ctrl+Shift+W) and to show the next (Ctrl+PageDown) and the previous
+      (Ctrl+PageUp) tab, which work also when the focus is in the editor.
+    - The tabs can be dragged with the mouse to change their order.
+    - A file that is opened is now highlighted according to its extension
+      (Java, JavaScript, XML, HTML, Python, PowerShell, VHDL, ...) instead of
+      always as SQL. The file types known by RSyntaxTextArea are recognized,
+      plus PowerShell (.ps1, .psm1, .psd1) and VHDL (.vhd, .vhdl).
+      Files that are not recognized (e.g. .txt) are not highlighted.
+      The "View as (highlighting file type)" menu shows the style chosen
+      and the source tree is shown for Java, JavaScript and XML files.
+    - The twenty-four interface strings added with the tabs, the command
+      line, the file encoding and the line ending (the tab commands of the
+      File menu, the tab labels, tooltips and confirmation, the question asked
+      when the file of a tab has been modified, the message about a file that
+      does not exist, the commands "Save file as...", "Export as HTML with
+      syntax highlighting..." and "Default encoding of new files...", the
+      encoding labels and window title, the messages about a file that cannot
+      be read or a text that cannot be saved in the chosen encoding, the title
+      of the "EOL Conversion" submenu of the Edit menu and the line ending
+      label shown in the tooltip of a tab) are now translated into the 20
+      languages that did not have them. The "Save file" command no longer ends
+      with an ellipsis in those languages either.
+    - When the application writes a file that is open in a tab, whether by
+      saving the text of another tab, by saving only a selection, by an export
+      (text, XML, PDF, Excel and LOB) or by saving a diagram of the Graphic
+      Viewer, that tab no longer keeps the old text unnoticed: when it is
+      shown (at once, if it is the tab already shown), it asks whether to
+      reload the content of the file (the changes made to that tab are lost if
+      it is reloaded). If the answer is no, the text is kept and the tab is
+      marked as changed.
+    - Fixed some defects in the saving of text. When only the selected text
+      is saved in the file that the tab shown holds, that tab now asks whether
+      to reload the content of the file, like the other tabs do, instead of
+      staying as it was as if the file had not been written. The exports
+      (text, XML and LOB) saved with a name ending in .htm or .html are now
+      written as they are instead of being replaced by the text of the tab
+      shown, as a web page. Saving the changes of a tab that is being closed
+      (the answer "Yes" to the question about saving them) no longer fails
+      with an error when the file is chosen.
+    - A file that another program has changed no longer leaves its tab with
+      the old text unnoticed: when a tab is shown, and when the window is
+      activated again (for instance when the user comes back from the other
+      program), the application checks the files of the tabs in the
+      background (so that a slow or unreachable network drive does not freeze
+      it) and, if the content of a file is different, asks whether to reload
+      it, like it does when the file is written by the application itself: at
+      once for the tab that is shown, and for any other tab when it is shown.
+      A file that has only been touched (same content, other date), that has
+      been deleted or that cannot be read is ignored.
+    - Saving a tab that has a file now writes the text directly to that file
+      instead of always asking for one, and the tab is no longer marked as
+      changed afterwards. A file is still asked for when the tab has no file
+      yet or when some text is selected (only the selected text is saved
+      then). Saving the changes of a tab that is being closed (the answer
+      "Yes") follows the same rule. Added the "Save file as..." command to
+      the File menu: it always asks for the file where the text is saved
+      (only the selected text, if there is some) and, when the whole text is
+      saved, that file becomes the one of the tab. Ctrl+S now saves the tab;
+      the "SELECT * FROM" command, which had that shortcut, no longer has one
+      and is available from the Schema Browser menu.
+    - Files are no longer assumed to be in UTF-8. The encoding of a file that
+      is opened is the one of its byte order mark (BOM), if it has one;
+      otherwise UTF-8, if the file is valid UTF-8; otherwise the one of the
+      system, or ISO-8859-1 if that does not suit either. The "Open" dialog
+      has an Encoding list, which starts with "Automatic" (the rules above)
+      and can be used to read the file in the chosen encoding instead (a BOM
+      still decides): a file that is not valid in it is not opened and the
+      user is told so, instead of having some characters replaced. So a file
+      is read without losing anything and written back with the same bytes,
+      BOM included, instead of having its accented letters replaced. The tab
+      remembers the encoding and Save writes the text in it; text that cannot
+      be represented in it is not saved (no question marks are written in its
+      place). "Save file as..." has an Encoding list that suggests the one of
+      the tab, and the chosen one becomes the one of the tab.
+    - Saving a tab in a file ("Save file as...", or Save when the tab has no
+      file yet) now changes the syntax highlighting too, as when a file is
+      opened: the text is highlighted according to the name of the new file
+      (e.g. a tab saved as Query.java is highlighted as Java). The style
+      chosen by the user is kept when the new name is of the same kind as
+      the previous one, e.g. when the tab is saved again under the same name
+      to change its encoding. The spell checking marks of a tab are also
+      checked again whenever its syntax style changes, including from the
+      "View as (highlighting file type)" menu, instead of keeping the ones
+      of the previous style until the text is edited.
+    - A file whose name has no extension (for example "deploy" or "index") is
+      now highlighted according to its first line when that line tells what
+      the file is: a #! line that names the interpreter of a shell, Perl, PHP,
+      Python, Ruby or Lua script (the version of the interpreter, as in
+      python3, is ignored), an XML declaration or an HTML DOCTYPE, in upper or
+      lower case. Files saved on Windows are recognized too. The first line is
+      also looked at when a tab is saved in such a file ("Save file as...", or
+      Save when the tab has no file yet), provided that the name is of a
+      different kind from that of the file the tab had: a new tab that starts
+      with a #! line and is saved as "deploy" is highlighted as a shell
+      script, whereas a tab saved again under a name of the same kind keeps
+      its style. The name of a file with an extension always decides, so a
+      .txt file is never examined.
+    - The File menu has a new command, "Default encoding of new files...",
+      that lets the user choose the encoding that new files are saved in. It
+      is UTF-8 until the user changes it, it is kept in the configuration
+      file, it is suggested by "Save file as..." for a tab that has no file,
+      and it is taken at once by the tabs that are still empty. A file that
+      is opened keeps its own encoding. "UTF-8 with BOM" is a choice of its
+      own, next to "UTF-8", both in this command and in the Encoding list of
+      "Save file as...": the BOM of a UTF-8 file can now be added or removed
+      when a tab is saved in a file, instead of being kept only when the
+      encoding was not changed.
+    - The File menu has a new command, "Export as HTML with syntax
+      highlighting...", that saves the text of the tab (only the selected
+      text, if there is some) as a web page that shows it with the colors and
+      the font styles of its syntax highlighting. The page is written in the
+      file chosen by the user whatever its name is, so it can also have a name
+      that does not end in .htm or .html, and it is in UTF-8, so no encoding
+      is asked for. The text of the tab is not changed by the export and the
+      tab does not become the one of that file; if the file is open in a tab,
+      that tab asks whether to reload its content. The web page is made only
+      by this command: saving a file whose name ends in .htm or .html with
+      Save or "Save file as..." no longer builds a page, but writes the text
+      as it is, in the encoding chosen by the user, as for any other file,
+      and the tab becomes the one of that file.
+    - Fixed the web pages made from the text of a tab: they now have the
+      background color of the editor, so that the text highlighted with a dark
+      theme can be read instead of being light text on a white page.
+    - Text files are now handled as Notepad++ does on Windows. Line endings:
+      the line ending of a file (CR LF, LF or CR, the one of its first line
+      break) is kept when the file is saved, so adding text at the end of a
+      line of a file written on Windows no longer leaves a stray carriage
+      return in the middle of the line; a file that has no line break, and a
+      new file, get the line ending of the system (CR LF on Windows); a file
+      whose lines end in different ways is saved with the line ending of its
+      first line. The Edit menu has a new submenu, "EOL Conversion", that
+      changes the line ending of the text of the tab to Windows (CR LF), Unix
+      (LF) or Macintosh (CR), the current one being marked: it is the line
+      ending the file is written with when the tab is saved, and the tab is
+      marked as modified if its text has more than one line. Encoding: a file
+      that has no byte order mark and is not valid UTF-8 is read in the ANSI
+      code page of Windows (Windows-1252 in Western Europe) instead of the
+      default encoding of Java, which is UTF-8 when the application is started
+      with Gradle or with Java 18 and later: the euro sign, the curly quotes
+      and the dashes of such a file are no longer shown as control characters.
+      On the other systems nothing changes.
+    - The tool tip of a tab now also tells the encoding of its document
+      ("UTF-8 with BOM" when it has a BOM) and its line ending (Windows
+      (CR LF), Unix (LF) or Macintosh (CR)), below the path of the file. It
+      is shown for a tab that has no file too, and it is kept up to date when
+      a file is opened or loaded again, when the line ending is converted
+      and when the encoding changes.
+    - UTF-16LE is now a choice with and without a byte order mark (BOM), as
+      UTF-8 is: "UTF-16LE without BOM" is in the Encoding list of "Save file
+      as..." and in "Default encoding of new files...", right after
+      "UTF-16LE", which has the BOM, and it is what the tool tip of a tab
+      tells for such a file. A file in UTF-16LE that has no BOM is now saved
+      without one instead of getting one, and it is recognized when it is
+      opened, as Notepad++ does, instead of being shown with a NUL character
+      after each letter: the file must have an even number of bytes, start
+      with a character of the Latin-1 range and hold only text (no control
+      characters other than the tab, the line feed, the carriage return and
+      the form feed) whose characters are for the most part in a few small
+      ranges of Unicode, as it is for the alphabetic scripts, so a text that
+      is mostly in Chinese, Japanese or Korean is not recognized. The encoding
+      chosen in the Encoding list of the Open dialog is never replaced,
+      whereas a tab that is loaded again takes the encoding of the file if it
+      has become one of these files.
+    - Files can now be given on the command line: each one is opened in a tab
+      of the editor, the first one being shown, and a file that does not
+      exist is reported in the console without stopping the others. The -h
+      and --help options print the usage statement, which is also printed
+      when an option is not known.
+    - The confirmation asked before opening a very large file is now shown
+      on the event thread.
+    - Fixed the obsolete Substance entries (the Radiance Look and Feels have
+      replaced them) being left in open_teradata_viewer_lookandfeels.xml: the
+      Look and Feels that are no longer shipped (Substance and Kunststoff) are
+      now removed from the file every time the application starts, even when
+      the file is already up to date, and are never offered in the menu. If
+      one of them was saved as the Look and Feel to start with, the default
+      one is used instead.
+    - The "View as (highlighting file type)" menu now uses up to 90% of the
+      usable screen height instead of showing only 10 rows at a time.
+    - Fixed a possible NullPointerException in the label that shows the
+      position of the caret.
+    - Fixed the German title of the "Add to favorites" dialog, in which the
+      word "Favoriten" started with a lowercase letter.
+
+0.39c (11/10/2026)
+    - Added Slovak (sk) language support to the UI internationalization.
+    - The Look and Feel menu now uses up to 90% of the usable screen height
+      instead of showing only 10 rows at a time.
+    - Fixed four wrongly accented words ("é" instead of "è") in the Italian
+      translation.
+    - Upgraded rsyntaxtextarea library 3.6.2 -> 3.6.3
+
+0.39b (10/10/2026)
+    - Added PowerShell syntax highlighting.
+    - Added Icelandic (is) language support to the UI internationalization.
+    - Fixed the elapsed time shown by the waiting dialog, which ran the number
+      and its unit together (e.g. "5minutes" instead of "5 minutes").
+    - Added the Office 2003, Office XP and Visual Studio 2005 Look and Feels
+      (OfficeLnFs), offered on Windows only.
+    - On Windows, the Visual Studio 2005 Look and Feel is now the default one
+      when no Look and Feel has been chosen yet.
+    - The Radiance Look and Feels (33 skins) are now available out of the
+      box: their libraries are bundled with the application and their
+      entries are added automatically, so there are no jar files to copy and
+      no XML entries to write by hand.
+    - Removed the Kunststoff Look and Feel.
+    - The new Look and Feels (Office and Radiance) are added once to an
+      existing open_teradata_viewer_lookandfeels.xml, and the removed
+      Kunststoff entry is dropped from it. Entries the user has removed are
+      never restored.
+    - Fixed the default list of third-party Look and Feels being read wrongly
+      on Windows, which left a fresh installation without any of them.
+    - The editor now starts with the Visual Studio theme.
+    - Made the real-desktop splash screen test more robust: the splash screen
+      is kept on top and the screen is polled for the repaint instead of being
+      sampled only once.
+    - Upgraded rsyntaxtextarea library 3.6.1 -> 3.6.2
+</pre>
+    </div>
+    <div id="footer">
+      <div id="footerleft">
+        <a class="footer-github" target="_blank" rel="noopener" href="https://github.com/danielecampione/open_teradata_viewer"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
+        <a href="http://sourceforge.net/projects/openteradata"><img src="http://sflogo.sourceforge.net/sflogo.php?group_id=181725&amp;type=10" width="80" height="15" loading="lazy" decoding="async" alt="Get Open Teradata Viewer at SourceForge.net. Fast, secure and Free Open Source software downloads" /></a>
+      </div>
+      <div id="footerright">
+        <a target="_blank" rel="noopener" href="https://github.com/danielecampione">Daniele Campione</a>
+      </div>
+    </div>
+  </body>
+
+</html>

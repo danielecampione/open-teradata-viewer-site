@@ -1,0 +1,576 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta name="author" content="Daniele Campione" />
+  <meta name="description"
+    content="Manual of Open Teradata Viewer. A database editor, suitable as front-end for your Teradata relational database." />
+  <meta name="keywords"
+    content="open teradata viewer,teradata,java,jdbc,database,gui,front-end,tool,edit,editing,reporting,synchronization,blob,clob" />
+  <link rel="shortcut icon" href="images/favicon.ico" />
+  <link rel="stylesheet" type="text/css" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1F36" />
+  <link rel="stylesheet" type="text/css" href="mobile.css" media="(max-width:860px)" />
+  <link rel="stylesheet" type="text/css" href="desktop.css" media="(min-width:861px)" />
+  <script type="text/javascript" src="mobile.js" defer="defer"></script>
+  <script type="text/javascript" src="desktop.js" defer="defer"></script>
+  <title>
+    Open Teradata Viewer - Manual
+  </title>
+</head>
+
+<body>
+  <div id="header">
+    <div id="title">
+    </div>
+    <div id="menu">
+      <a class="header" href="index-2.html">About</a> | <a class="header" href="features.html">Features</a> | <a
+        class="header" href="screenshots.html">Screenshots</a> | <a class="header" href="download.html">Download</a> |
+      <a class="header" href="changes.html">Changelog</a> | <a class="header" href="plugins.html">Plugins</a> | <a
+        class="headerselected" href="manual.html">Manual</a> | <a class="header" href="links.html">Links</a>
+    </div>
+  </div>
+  <div id="content">
+    <h4>
+      Connection
+    </h4><a href="#connect"><img src="images/connect.png" alt="" width="16" height="16" /> Connect</a><br />
+    <a href="#disconnect"><img src="images/disconnect.png" alt="" width="16" height="16" /> Disconnect</a><br />
+    <a href="#commit"><img src="images/commit.png" alt="" width="16" height="16" /> Commit</a><br />
+    <a href="#rollback"><img src="images/rollback.png" alt="" width="16" height="16" /> Rollback</a><br /><br />
+    <h4>
+      File
+    </h4><a href="#fileopen"><img src="images/fileopen.png" alt="" width="16" height="16" /> Open File</a><br />
+    <a href="#filesave"><img src="images/filesave.png" alt="" width="16" height="16" /> Save File</a><br />
+    <a href="#tabs">Tabs</a><br />
+    <a href="#favorites"><img src="images/favorites.png" alt="" width="16" height="16" /> Favorites</a><br /><br />
+    <h4>
+      Editor
+    </h4><a href="#editing">Text Editing</a><br />
+    <a href="#moveblocksoflines">Move blocks of lines</a><br />
+    <a href="#matchedbracketpopup">Matched Bracket Popup</a><br />
+    <a href="#history"><img src="images/back.png" alt="" width="16" height="16" /> History <img src="images/next.png"
+        alt="" width="16" height="16" /></a><br />
+    <a href="#format"><img src="images/format.png" alt="" width="16" height="16" /> Format SQL</a><br /><br />
+    <h4>
+      Schema Browser
+    </h4>
+    <a href="#schemabrowser"><img src="images/schema.png" alt="" width="16" height="16" /> Schema Browser</a><br />
+    <a href="#fetchlimit"><img src="images/fetchlimit.png" alt="" width="16" height="16" /> Fetch Limit</a><br />
+    <a href="#selectfrom">Insert "select * from "</a><br /><br />
+    <a href="#directediting">Direct editing</a><br /><br />
+    <a href="#insert"><img src="images/add.png" alt="" width="16" height="16" /> Insert</a><br />
+    <a href="#delete"><img src="images/delete.png" alt="" width="16" height="16" /> Delete</a><br />
+    <a href="#edit"><img src="images/edit.png" alt="" width="16" height="16" /> Edit</a><br />
+    <a href="#duplicate"><img src="images/copy.png" alt="" width="16" height="16" /> Duplicate</a><br /><br />
+    <a href="#run"><img src="images/run.png" alt="" width="16" height="16" /> Run</a><br />
+    <a href="#runscript"><img src="images/script.png" alt="" width="16" height="16" /> Run Script</a><br /><br />
+    Lobs<br /><br />
+    <a href="#export"><img src="images/export.png" alt="" width="16" height="16" /> Export</a><br />
+    <a href="#import"><img src="images/import.png" alt="" width="16" height="16" /> Import</a><br />
+    <a href="#copy"><img src="images/copy.png" alt="" width="16" height="16" /> Copy</a><br />
+    <a href="#paste"><img src="images/paste.png" alt="" width="16" height="16" /> Paste</a><br /><br />
+    Export<br /><br />
+    <a href="#excel"><img src="images/spreadsheet.png" alt="" width="16" height="16" /> Excel</a><br />
+    <a href="#pdf"><img src="images/pdf.png" alt="" width="16" height="16" /> PDF</a><br />
+    <a href="#flatfile"><img src="images/text.png" alt="" width="16" height="16" /> Flat File</a><br />
+    <a href="#insertstatements"><img src="images/source.png" alt="" width="16" height="16" /> Insert
+      Statements</a><br /><br />
+    <h4>
+      Look &amp; Feel
+    </h4>
+    <a href="#lookandfeel">Look &amp; Feel</a><br /><br />
+    <h4>
+      Help
+    </h4><a href="#manual">Manual</a><br />
+    <a href="#about">About</a><br /><br />
+    <h4>
+      Macros
+    </h4><a href="#macros">Macros</a><br /><br />
+    <h4>
+      <a name="connect" id="connect"></a><img src="images/connect.png" alt="" width="16" height="16" /> Connect
+    </h4>
+    At startup, the connection manager is shown.<br />
+    <br />
+    <img src="images/connection_manager.jpg" alt="Screenshot" width="458" height="355" /><br />
+    <br />
+    You can connect to databases, add, edit, delete or duplicate them.<br />
+    The first time, there are no connections, click "Add" to create one.<br />
+    <br />
+    <table border="1" cellspacing="0">
+      <tr>
+        <th>
+          Database
+        </th>
+        <th>
+          URL syntax
+        </th>
+        <th>
+          Example
+        </th>
+      </tr>
+      <tr>
+        <td>
+          Teradata
+        </td>
+        <td>
+          jdbc:teradata://[server]/database=[database],DBS_PORT=[dbs_port],CHARSET=[charset],LOGMECH=[logmech]
+        </td>
+        <td>
+          jdbc:teradata://dbserver.mycompany.com/database=mydb,TMODE=TERA,DBS_PORT=1521,CHARSET=UTF8,LOGMECH=LDAP
+        </td>
+      </tr>
+      <tr>
+        <td>
+          Oracle
+        </td>
+        <td>
+          jdbc:oracle:thin:@[server]:[port]:[SID]
+        </td>
+        <td>
+          jdbc:oracle:thin:@dbserver.mycompany.com:1521:mydb
+        </td>
+      </tr>
+      <tr>
+        <td>
+          DB2
+        </td>
+        <td>
+          jdbc:db2://[server]:[port]/[SID]
+        </td>
+        <td>
+          jdbc:db2://dbserver.mycompany.com:50000/mydb
+        </td>
+      </tr>
+      <tr>
+        <td>
+          MySQL
+        </td>
+        <td>
+          jdbc:mysql://[server]/[SID]
+        </td>
+        <td>
+          jdbc:mysql://dbserver.mycompany.com/mydb
+        </td>
+      </tr>
+      <tr>
+        <td>
+          SQLite
+        </td>
+        <td>
+          jdbc:sqlite:[filename]
+        </td>
+        <td>
+          jdbc:sqlite:C:\Databases\mydb.db
+        </td>
+      </tr>
+      <tr>
+        <td>
+          HSQLDB
+        </td>
+        <td>
+          jdbc:hsqldb:[filename]
+        </td>
+        <td>
+          jdbc:hsqldb:C:\Databases\mydb
+        </td>
+      </tr>
+      <tr>
+        <td>
+          H2
+        </td>
+        <td>
+          jdbc:h2:[filename]
+        </td>
+        <td>
+          jdbc:h2:C:\Databases\mydb
+        </td>
+      </tr>
+      <tr>
+        <td>
+          Apache Derby
+        </td>
+        <td>
+          jdbc:derby:[directory]
+        </td>
+        <td>
+          jdbc:derby:C:\Databases\mydb
+        </td>
+      </tr>
+      <tr>
+        <td>
+          SQL Server
+        </td>
+        <td>
+          jdbc:jtds:sqlserver://[server]:[port]/[SID]
+        </td>
+        <td>
+          jdbc:jtds:sqlserver://dbserver.mycompany.com/mydb
+        </td>
+      </tr>
+    </table>
+    <br />
+    <img src="images/connection.jpg" alt="Screenshot" width="642" height="155" /><br />
+    <br />
+    The connection settings are saved in the file %USERPROFILE%\open_teradata_viewer.xml.<br />
+    <br />
+    The correct driver is yet installed into the application.
+    <br />
+    The application can connect to basically any type of database that provides a <a
+      href="http://en.wikipedia.org/wiki/JDBC_driver">JDBC driver</a>.
+    Just place the driver in the directory where the application is installed and set up a connection with the
+    appropriate URL syntax.
+    This directory is scanned for all jar and zip files prior to connecting.<br /><br />
+    <h4>
+      <a name="disconnect" id="disconnect"></a><img src="images/disconnect.png" alt="" width="16" height="16" />
+      Disconnect
+    </h4>
+    Disconnects from the database after performing a rollback.<br />
+    If the changes have to become permanent, commit before disconnect.<br /><br />
+    <h4>
+      <a name="commit" id="commit"></a><img src="images/commit.png" alt="" width="16" height="16" /> Commit
+    </h4>
+    <a href="http://en.wikipedia.org/wiki/Commit_(data_management)">Commits</a> all changes to the database since the
+    last commit/rollback/connect.<br />
+    Note that auto commit is disabled, meaning that all changes made to the database have to be committed in order to
+    become permanent.<br /><br />
+    <h4>
+      <a name="rollback" id="rollback"></a><img src="images/rollback.png" alt="" width="16" height="16" /> Rollback
+    </h4><a href="http://en.wikipedia.org/wiki/Rollback_(data_management)">Rolls back</a> all changes from the database
+    since the last commit/rollback/connect, which means all changes are discarded.<br /><br />
+    <h4>
+      <a name="fileopen" id="fileopen"></a><img src="images/fileopen.png" alt="" width="16" height="16" /> Open File
+    </h4>
+    Opens a file in a new tab (or in the empty tab currently shown; if already open, its tab is focused) and highlights
+    it according to its extension or first line. The encoding of the file is detected from its byte order mark (BOM),
+    otherwise UTF-8 if valid, or else the system encoding (on Windows, ANSI Windows-1252 when not valid UTF-8), or
+    ISO-8859-1; you can also choose a specific encoding in the Open dialog. The tab remembers the encoding and line
+    ending (CR LF, LF, or CR) and writes the text back with them when saved.<br /><br />
+    <h4>
+      <a name="filesave" id="filesave"></a><img src="images/filesave.png" alt="" width="16" height="16" /> Save File
+    </h4>
+    <div class="shortcut">
+      (Ctrl+S)
+    </div><br />
+    Saves the contents of the current tab in its file, without asking for anything. If the tab has no file yet, or if
+    some text is selected, the file is asked for (only the selected text is saved in that case).<br />
+    The "Save file as..." command of the File menu always asks for the file and for its encoding (including UTF-8 and
+    UTF-16LE with or without BOM), suggesting the encoding of the tab unless another one is chosen; you can also set the
+    default encoding for new files via "Default encoding of new files..." in the File menu.<br />
+    To export the current tab (or selection) as a syntax-highlighted Web page, use "Export as HTML with syntax
+    highlighting..." in the File menu.<br /><br />
+    <h4>
+      <a name="tabs" id="tabs"></a>Tabs
+    </h4>
+    <div class="shortcut">
+      (Ctrl+N) (Ctrl+W) (Ctrl+Shift+W) (Ctrl+PageUp / Ctrl+PageDown)
+    </div><br />
+    Each editor tab holds its own document, file, syntax style, encoding, line ending, query, and result table. Use
+    Ctrl+N (or the File menu) to open a new tab, Ctrl+W or the middle mouse button to close the current tab,
+    Ctrl+Shift+W to close all tabs, and Ctrl+PageUp / Ctrl+PageDown to switch between tabs. Tabs can be reordered by
+    dragging and have a context menu with commands to close the current, other, or all tabs.<br />
+    Tabs with unsaved modifications are marked with an asterisk (<code>*</code>). You can also pass file paths on the
+    command line to open them in tabs at startup.<br /><br />
+    <h4>
+      <a name="favorites" id="favorites"></a><img src="images/favorites.png" alt="" width="16" height="16" /> Favorites
+    </h4>
+    <div class="shortcut">
+      (Alt+F)
+    </div><br />
+    Use the favorites function to save your frequently used statements.<br />
+    Selecting a favorite will load the previously saved statement in the editor pane.<br />
+    Adding a favorite will save the contents of the editor pane under a new or existing named favorite.<br />
+    The favorites are saved in %USERPROFILE%\open_teradata_viewer.xml.<br /><br />
+    <h4>
+      <a name="editing" id="editing"></a>Text Editing
+    </h4>
+    <div class="shortcut">
+      (Right click)
+    </div><br />
+    Various text editing features are provided by RSyntaxTextArea.<br />
+    Right click the editor to use them.<br /><br />
+    <img src="images/textarea_contextual_menu.png" alt="" width="204" height="260" /><br /><br />
+    Clipboard History popup can be activated via Ctrl+Shift+V (Cmd+Shift+V on OS X).<br /><br />
+    <img src="images/textarea_clipboard_history.png" alt="" width="239" height="124" /><br /><br />
+    Pressing Ctrl+Shift+V will cause the "clipboard history" popup to appear below the current caret position.<br />
+    This popup displays the most recent snippets of text added to the clipboard. This allows you to paste any text that
+    was *recently* on the clipboard, not just what's *currently* in the clipboard buffer. This is pretty useful if
+    you're a frequent copy-paster.<br />
+    The clipboard history is implemented as a singleton instance of the
+    <code>org.fife.ui.rtextarea.ClipboardHistory</code> class. You can access it, but currently the only interesting
+    thing you can do is set its maximum size. By default, it only remembers the twelve most recent entries on the
+    clipboard that can be interpreted as plain text.<br />
+    To indent the XML code in the editor, you can use the "Pretty print" functionality. The "Pretty print (XML only -
+    with line breaks)" menu voice is included in the "XML Tools" sub-menu of the "Edit" menu.<br />
+    To convert line endings of the current tab between Windows (CR LF), Unix (LF), and Macintosh (CR), use the
+    "EOL Conversion" sub-menu of the "Edit" menu.<br /><br />
+    <h4>
+      <a name="moveblocksoflines" id="moveblocksoflines"></a>Move blocks of lines
+    </h4>
+    <div class="shortcut">
+      (Alt+up/down arrows)
+    </div><br />
+    Alt+up/down arrows moves blocks of lines, not just single lines. Select the text that you want to move and press
+    Alt+up/down arrows.<br /><br />
+    <h4>
+      <a name="matchedbracketpopup" id="matchedbracketpopup"></a>Matched Bracket Popup
+    </h4>
+    When the caret is on a bracket and the matched bracket is "above" the current one and scrolled off of the screen,
+    RSyntaxTextArea will render the line containing the parent bracket in a small popup window after a small
+    delay:<br />
+    <br />
+    <img src="images/textarea_matched_bracket_popup.png" alt="" width="408" height="186" /><br /><br />
+    This allows you to quickly see the scope of the block your caret is around, without having to scroll up in the
+    editor. If the line containing the matching brace is only whitespace and the curly brace, the line prior to that one
+    will be in the tool tip as well (for code written in K&R style, for example).<br />
+    This feature is enabled by default, but can be disabled by unselecting the "Matched Bracket Popup" option of the
+    "View" menu or by calling <code>textArea.setShowMatchedBracketPopup(false)</code> programmatically.<br /><br />
+    <h4>
+      How to enable the Spell Checking feature
+    </h4>
+    for Linux users:<br />
+    To enable the Spell Checking feature, move the file "english_dic.zip" to the user home directory.<br />
+    Run Open Teradata Viewer and select the Edit > Toggle Spell Checking menu voice.<br /><br />
+    for Windows users:<br />
+    To enable the Spell Checking feature, move the file "english_dic.zip" to the same directory where
+    Open_Teradata_Viewer_x.xx.jar resides.<br />
+    Run Open Teradata Viewer and select the Edit > Toggle Spell Checking menu voice.<br /><br />
+    <h4>
+      How to enable the Java auto-completion feature
+    </h4>
+    With the Java syntax highlighting enabled, you can use the auto-completion feature specially designed for the Java
+    language.<br />
+    The JRE zip or jar file, that represents the source code, should be located in the ORACLE JRE's home
+    ${java.home}.<br />
+    ${java.home}/src.jar is the common location on OS X.<br />
+    ${java.home}/src.zip is the common location on Microsoft Windows.<br /><br />
+    <h4>
+      <a name="history" id="history"></a><img src="images/back.png" alt="" width="16" height="16" /> History <img
+        src="images/next.png" alt="" width="16" height="16" />
+    </h4>
+    <div class="shortcut">
+      (Alt+Left) (Alt+Right)
+    </div><br />
+    Every time a statement is executed, regardless if it is successful, it is saved in the history.<br />
+    Use the history buttons/shortcuts to browse the previously executed statements.<br />
+    The history is not persisted to disk, so the lifetime is as long as the execution of the application.<br /><br />
+    <h4>
+      <a name="format" id="format"></a><img src="images/format.png" alt="" width="16" height="16" /> Format SQL
+    </h4>
+    <div class="shortcut">
+      (Ctrl+Shift+F) (Ctrl+Shift+D for DDL)
+    </div><br />
+    Formats basic SQL statements (DML and queries, including CTEs, CASE, OVER window specs, and subqueries) to make
+    them more readable; use "Format DDL" (Ctrl+Shift+D) right below it for DDL statements.<br /><br />
+    <h4>
+      <a name="schemabrowser" id="schemabrowser"></a><img src="images/schema.png" alt="" width="16" height="16" />
+      Schema Browser
+    </h4>
+    <div class="shortcut">
+      (Alt+Enter)
+    </div><br />
+    The schema browser helps you select tables, views, columns, functions and procedures from the database schema.<br />
+    Once opened use the arrow keys or the mouse to select an object, pressing enter or double clicking will result in
+    showing the selected object in the editor pane.<br />
+    To cancel press escape, press Alt+Enter or click the schema browser icon.<br /><br />
+    <h4>
+      <a name="fetchlimit" id="fetchlimit"></a><img src="images/fetchlimit.png" alt="" width="16" height="16" /> Fetch
+      Limit
+    </h4>
+    Sets the maximum number of rows returned by the executed query. The default is 2000.<br /><br />
+    <h4>
+      <a name="selectfrom" id="selectfrom"></a>Insert "select * from "
+    </h4>
+    "select * from " is probably the most frequently used piece of syntax. Don't bother typing it over and over, just
+    choose it from the Schema Browser menu.<br /><br />
+    <h4>
+      <a name="directediting" id="directediting"></a>Direct editing
+    </h4>
+    The results of your query can be directly altered in the grid. Just double click a cell, change the value and press
+    enter, tab out or click elsewhere to confirm the change. Press escape to cancel the change.<br />
+    Note that every change is instantaneously sent to the database and is therefore validated immediately.<br />
+    It's impossible to change a result set that is retrieved using the "order by" clause. Leave the "order by" away and
+    sort afterwards by clicking the column headers on the grid.<br />
+    Obviously, analytic results can't be changed either, as well as all complex results which prevent the record to be
+    traced back to its source.<br /><br />
+    <h4>
+      <a name="insert" id="insert"></a><img src="images/add.png" alt="" width="16" height="16" /> Insert
+    </h4>
+    Opens a form where values can be entered for the creation of a new record.<br />
+    The record is based on the result set of the last executed query.<br /><br />
+    <h4>
+      <a name="delete" id="delete"></a><img src="images/delete.png" alt="" width="16" height="16" /> Delete
+    </h4>
+    Deletes all selected records in the grid.<br /><br />
+    <h4>
+      <a name="edit" id="edit"></a><img src="images/edit.png" alt="" width="16" height="16" /> Edit
+    </h4>
+    Opens a form where values can be altered of the selected record.<br /><br />
+    <h4>
+      <a name="duplicate" id="duplicate"></a><img src="images/copy.png" alt="" width="16" height="16" /> Duplicate
+    </h4>
+    Opens a form where values can be entered for the creation of a new record.<br />
+    All initial values are based on the selected record in the grid.<br /><br />
+    <h4>
+      <a name="run" id="run"></a><img src="images/run.png" alt="" width="16" height="16" /> Run
+    </h4>
+    <div class="shortcut">
+      (Ctrl+Enter)
+    </div><br />
+    Executes the <a href="http://en.wikipedia.org/wiki/SQL">SQL</a> in the editor pane. The SQL can be a query, <a
+      href="http://en.wikipedia.org/wiki/Data_Manipulation_Language">DML</a>, <a
+      href="http://en.wikipedia.org/wiki/Data_Definition_Language">DDL</a>, <a
+      href="http://en.wikipedia.org/wiki/Data_Control_Language">DCL</a>, <a
+      href="http://en.wikipedia.org/wiki/PL/SQL">PL/SQL</a>, a transaction block, a call, basically anything.<br />
+    If a piece of text is selected, only that selection will be executed. This is useful for executing a series of
+    statements one by one.<br /><br />
+    <h4>
+      <a name="runscript" id="runscript"></a><img src="images/script.png" alt="" width="16" height="16" /> Run Script
+    </h4>
+    Executes a series of statements in the editor pane. The statements should be semicolon separated.<br /><br />
+    <h4>
+      <a name="export" id="export"></a><img src="images/export.png" alt="" width="16" height="16" /> Export
+    </h4>
+    <div class="shortcut">
+      (Double click)
+    </div><br />
+    Exports a lob to a file and optionally opens it with the associated application.
+    If the lob is in plain text, the contents are shown and it's also possible to copy it to the clipboard.
+    Multiple lobs can also be exported in one go.
+    To do so, select multiple lob cells, while exporting, a destination directory will be asked for and a column of that
+    table must be selected to name the files.<br /><br />
+    <h4>
+      <a name="import" id="import"></a><img src="images/import.png" alt="" width="16" height="16" /> Import
+    </h4>
+    Imports a file into a lob.<br />
+    For quick editing a lob: double click the lob, save and open it, do all necessary adjustments, save the file, click
+    Import, the previously edited file will be suggested, confirm.<br /><br />
+    <h4>
+      <a name="copy" id="copy"></a><img src="images/copy.png" alt="" width="16" height="16" /> Copy
+    </h4>
+    Copies one or more lobs into memory.<br /><br />
+    <h4>
+      <a name="paste" id="paste"></a><img src="images/paste.png" alt="" width="16" height="16" /> Paste
+    </h4>
+    Pastes one or more lobs from memory. The number of selected lobs should equal the number of copied lobs.
+    The order of insertion is maintained.<br />
+    This function is useful for database synchronization.<br /><br />
+    <h4>
+      <a name="excel" id="excel"></a><img src="images/spreadsheet.png" alt="" width="16" height="16" /> Excel
+    </h4>
+    Exports the grid to an Excel file and optionally opens it with the associated application.<br /><br />
+    <h4>
+      <a name="pdf" id="pdf"></a><img src="images/pdf.png" alt="" width="16" height="16" /> PDF
+    </h4>
+    Exports the grid to a PDF file and optionally opens it with the associated application.<br /><br />
+    <h4>
+      <a name="flatfile" id="flatfile"></a><img src="images/text.png" alt="" width="16" height="16" /> Flat File
+    </h4>
+    Exports the grid to a flat file and optionally copies it to the clipboard or saves and opens it with the associated
+    application.<br /><br />
+    <h4>
+      <a name="insertstatements" id="insertstatements"></a><img src="images/source.png" alt="" width="16" height="16" />
+      Insert Statements
+    </h4>
+    Converts the grid to insert statements and optionally copies it to the clipboard or saves and opens it with the
+    associated application. Useful for database synchronization.<br /><br />
+    <h4>
+      <a name="lookandfeel" id="lookandfeel"></a>Look &amp; Feel
+    </h4>
+    The Radiance Look and Feels (33 skins) and, on Windows, Office 2003, Office XP, and Visual Studio 2005
+    (OfficeLnFs) are bundled out of the box and added automatically. You can also define custom third-party Look &amp;
+    Feels in the file "open_teradata_viewer_lookandfeels.xml" located in the user home directory and select your Look
+    &amp; Feel in Open Teradata Viewer. A restart of the application could be necessary.<br /><br />
+    <h4>
+      <a name="manual" id="manual"></a>Manual
+    </h4>
+    <div class="shortcut">
+      (F1)
+    </div><br />
+    You're looking at it.<br /><br />
+    <h4>
+      <a name="about" id="about"></a>About
+    </h4>
+    When connected, this dialog shows some version information about the database and driver.<br /><br />
+    <h4>
+      <a name="macros" id="macros"></a>Macros
+    </h4>
+    Macros are a powerful feature of Open Teradata Viewer that allow you to group several editing actions into one, so
+    you can automate common complex editing tasks.<br />
+    Macros are played back via the Macros menu. You can manage previously-implemented macros via the Macros menu.<br /><br />
+    <strong>Scripted Macros in Open Teradata Viewer</strong><br />
+    In Open Teradata Viewer there is the macro functionality. You are able to write scripts in JavaScript (Rhino) or
+    Groovy, assign them shortcuts, then use them like any other action in the Open Teradata Viewer menu bar. These
+    scripts will run in the main Open Teradata Viewer process and will have programmatic access to the entire
+    application. This truly allows you to extend Open Teradata Viewer in any way you can think of.<br /><br />
+    To create a scripted macro, choose &ldquo;New macro...&rdquo; from the &ldquo;Macros&rdquo; menu:<br />
+    The name of your macro must be unique among all macros and will be the menu item text. The description field is
+    optional. Give the macro a keyboard shortcut (if you want to), select the scripting language you want to use and
+    click OK to begin creating your macro. Rhino works out-of-the-box with Java 6+ JVMs since it comes standard.<br /><br />
+    A script template will open in Open Teradata Viewer.<br />
+    A rather large comment at the top describes the macro functionality, as well as two pre-defined variables you can
+    use to manipulate the running Open Teradata Viewer instance:<br />
+    <code>app</code>: The parent Open Teradata Viewer instance<br />
+    <code>textArea</code>: The currently active RSyntaxTextArea instance<br />
+    The API of RSyntaxTextArea is available here: <a
+      href="http://javadoc.fifesoft.com/rsyntaxtextarea/org/fife/ui/rsyntaxtextarea/RSyntaxTextArea.html">http://javadoc.fifesoft.com/rsyntaxtextarea/org/fife/ui/rsyntaxtextarea/RSyntaxTextArea.html</a><br /><br />
+    In this file, you simply write out your macro. As an example, below is a simple Rhino script for a (very crude)
+    macro. It appends some text after the existing text in the current editor and displays a popup dialog. Note the focus
+    here isn&rsquo;t on the actual correctness of the algorithm, but rather the overall macro structure:<br /><br />
+    <pre>
+<span class="s2">/*</span>
+<span class="s2"> * This is a JavaScript macro for Open Teradata Viewer.</span>
+<span class="s2"> *</span>
+<span class="s2"> * Global variables include:</span>
+<span class="s2"> *   - app:       The focused application window, an instance of</span>
+<span class="s2"> *                net.sourceforge.open_teradata_viewer.ApplicationFrame.</span>
+<span class="s2"> *   - textArea:  The active text area, an instance of</span>
+<span class="s2"> *                net.sourceforge.open_teradata_viewer.editor.OTVSyntaxTextArea.</span>
+<span class="s2"> *</span>
+<span class="s2"> * You can use the entire Open Teradata Viewer and OTVSyntaxTextArea public API's:</span>
+<span class="s2"> *   http://javadoc.fifesoft.com/rsyntaxtextarea/</span>
+<span class="s2"> */</span>
+
+<span class="s6">try</span><span class="s21"> </span><span class="s22">{</span>
+<span class="s21">    </span><span class="s20">textArea</span><span class="s20">.</span><span class="s20">beginAtomicEdit</span><span class="s22">(</span><span class="s22">)</span><span class="s20">;</span>
+<span class="s21">    </span><span class="s20">textArea</span><span class="s20">.</span><span class="s20">append</span><span class="s22">(</span><span class="s13">"\nThis is new text\n"</span><span class="s22">)</span><span class="s20">;</span>
+<span class="s21">    </span><span class="s20">textArea</span><span class="s20">.</span><span class="s20">caretPosition</span><span class="s21"> </span><span class="s23">=</span><span class="s21"> </span><span class="s20">textArea</span><span class="s20">.</span><span class="s20">document</span><span class="s20">.</span><span class="s20">length</span><span class="s20">;</span>
+<span class="s21">    </span><span class="s20">javax</span><span class="s20">.</span><span class="s20">swing</span><span class="s20">.</span><span class="s20">JOptionPane</span><span class="s20">.</span><span class="s20">showMessageDialog</span><span class="s22">(</span><span class="s20">app</span><span class="s20">,</span><span class="s21"> </span><span class="s13">"Text has been appended!"</span><span class="s22">)</span><span class="s20">;</span>
+<span class="s22">}</span><span class="s21"> </span><span class="s6">finally</span><span class="s21"> </span><span class="s22">{</span>
+<span class="s21">    </span><span class="s20">textArea</span><span class="s20">.</span><span class="s20">endAtomicEdit</span><span class="s22">(</span><span class="s22">)</span><span class="s20">;</span>
+<span class="s22">}</span>
+</pre><br />
+    Important things to take away are:<br />
+    Macros are run on the EDT, so you are free to call any Swing-related methods you want without wrapping them in
+    <code>SwingUtilities.invokeLater()</code>.<br />
+    It&rsquo;s a good idea to wrap your macros in calls to <code>textArea.beginAtomicEdit()</code> and
+    <code>textArea.endAtomicEdit()</code> if you will be manipulating the text in <code>textArea</code>. The latter
+    method should also be in a &ldquo;finally&rdquo; block, in case any unexpected exceptions are thrown. These methods
+    cause any action done in your macro to be remembered as a &ldquo;single operation&rdquo; for undo/redo purposes.
+    Failure to do this simply means that, if you edit the text in the text component, you may have to press Ctrl+Z
+    multiple times to get what the macro did un-done, depending on what exactly you&rsquo;re doing. In the example
+    above, we actually edited the text area&rsquo;s contents, so <code>beginAtomicEdit()</code>/<code>endAtomicEdit()</code>
+    were strictly necessary, so I left them there.<br />
+    If you assigned this macro a shortcut, you can run it by simply typing said shortcut.<br /><br />
+    Editing macros can easily be done in the &ldquo;Macros&rdquo; menu. This functionality is easily accessed via the
+    &ldquo;Macros&rdquo; menu &ndash; &ldquo;Edit macros...&rdquo; menu item.<br />
+    Here you can modify the absolute path of the script of the existing macros.
+  </div>
+  <div id="footer">
+    <div id="footerleft">
+      <a class="footer-github" target="_blank" rel="noopener"
+        href="https://github.com/danielecampione/open_teradata_viewer"><svg width="14" height="14" viewBox="0 0 16 16"
+          fill="currentColor" aria-hidden="true">
+          <path
+            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z" />
+        </svg> GitHub</a>
+      <a href="http://sourceforge.net/projects/openteradata"><img src="http://sflogo.sourceforge.net/sflogo.php?group_id=181725&amp;type=10" width="80" height="15" loading="lazy" decoding="async" alt="Get Open Teradata Viewer at SourceForge.net. Fast, secure and Free Open Source software downloads" /></a>
+    </div>
+    <div id="footerright">
+      <a target="_blank" rel="noopener" href="https://github.com/danielecampione">Daniele Campione</a>
+    </div>
+  </div>
+</body>
+
+</html>
