@@ -41,8 +41,11 @@
     <a href="#rollback"><img src="images/rollback.png" alt="" width="16" height="16" /> Rollback</a><br /><br />
     <h4>
       File
-    </h4><a href="#fileopen"><img src="images/fileopen.png" alt="" width="16" height="16" /> Open File</a><br />
-    <a href="#filesave"><img src="images/filesave.png" alt="" width="16" height="16" /> Save File</a><br />
+    </h4><a href="#filenew"><img src="images/text.png" alt="" width="16" height="16" /> New and Close</a><br />
+    <a href="#fileopen"><img src="images/fileopen.png" alt="" width="16" height="16" /> Open</a><br />
+    <a href="#filesave"><img src="images/filesave.png" alt="" width="16" height="16" /> Save</a><br />
+    <a href="#print">Print</a><br />
+    <a href="#exit">Exit</a><br />
     <a href="#tabs">Tabs</a><br />
     <a href="#favorites"><img src="images/favorites.png" alt="" width="16" height="16" /> Favorites</a><br /><br />
     <h4>
@@ -240,26 +243,41 @@
     </h4><a href="http://en.wikipedia.org/wiki/Rollback_(data_management)">Rolls back</a> all changes from the database
     since the last commit/rollback/connect, which means all changes are discarded.<br /><br />
     <h4>
-      <a name="fileopen" id="fileopen"></a><img src="images/fileopen.png" alt="" width="16" height="16" /> Open File
+      <a name="filenew" id="filenew"></a><img src="images/text.png" alt="" width="16" height="16" /> New and Close
     </h4>
-    Opens a file in a new tab (or in the empty tab currently shown; if already open, its tab is focused) and highlights
-    it according to its extension or first line. The encoding of the file is detected from its byte order mark (BOM),
-    otherwise UTF-8 if valid, or else the system encoding (on Windows, ANSI Windows-1252 when not valid UTF-8), or
-    ISO-8859-1; you can also choose a specific encoding in the Open dialog. The tab remembers the encoding and line
-    ending (CR LF, LF, or CR) and writes the text back with them when saved.<br /><br />
+    <div class="shortcut">
+      (Ctrl+N, Ctrl+W, Ctrl+Shift+W)
+    </div><br />
+    "New" opens an empty document in a new tab. "Close" closes the current tab and "Close All" closes all of them, asking first about the ones with changes that have not been saved.<br />
+    "Next Document" and "Previous Document" of the View menu (Ctrl+Page Down and Ctrl+Page Up) show the other tabs.<br /><br />
     <h4>
-      <a name="filesave" id="filesave"></a><img src="images/filesave.png" alt="" width="16" height="16" /> Save File
+      <a name="fileopen" id="fileopen"></a><img src="images/fileopen.png" alt="" width="16" height="16" /> Open
+    </h4>
+    <div class="shortcut">
+      (Ctrl+O)
+    </div><br />
+    Opens one or more files in the editor, each one in a tab of its own. All of them are read in the encoding chosen in the dialog or, if it is left to "Automatic", each one in the encoding of its byte order mark, if it has one; otherwise in UTF-16LE if it clearly is such a file, in UTF-8 if it is valid UTF-8, or else in the encoding of the system. The tab remembers the encoding and writes the text in it when it is saved.<br /><br />
+    <h4>
+      <a name="filesave" id="filesave"></a><img src="images/filesave.png" alt="" width="16" height="16" /> Save
     </h4>
     <div class="shortcut">
       (Ctrl+S)
     </div><br />
-    Saves the contents of the current tab in its file, without asking for anything. If the tab has no file yet, or if
-    some text is selected, the file is asked for (only the selected text is saved in that case).<br />
-    The "Save file as..." command of the File menu always asks for the file and for its encoding (including UTF-8 and
-    UTF-16LE with or without BOM), suggesting the encoding of the tab unless another one is chosen; you can also set the
-    default encoding for new files via "Default encoding of new files..." in the File menu.<br />
-    To export the current tab (or selection) as a syntax-highlighted Web page, use "Export as HTML with syntax
-    highlighting..." in the File menu.<br /><br />
+    Saves the contents of the current tab in its file, without asking for anything. If the tab has no file yet, or if some text is selected, the file is asked for (only the selected text is saved in that case).<br />
+    "Save As..." always asks for the file and for its encoding, which is the one of the tab unless another one is chosen.<br />
+    "Save All" saves every tab that has changes: the files of the tabs that have none are asked for one at a time, while their tab is shown. If the file of a tab with changes has been written after the tab read it, the application asks whether to load it again before saving.<br />
+    "Export as HTML with syntax highlighting..." writes a web page that shows the text with its colors: only the selected text, if there is some.<br /><br />
+    <h4>
+      <a name="print" id="print"></a>Print
+    </h4>
+    <div class="shortcut">
+      (Ctrl+P)
+    </div><br />
+    "Print..." prints the text of the current tab on the printer chosen in the dialog; "Print Preview..." shows its pages first.<br /><br />
+    <h4>
+      <a name="exit" id="exit"></a>Exit
+    </h4>
+    Closes the application, as the button that closes the window does: the application asks first about the tabs with changes that have not been saved.<br /><br />
     <h4>
       <a name="tabs" id="tabs"></a>Tabs
     </h4>
