@@ -218,7 +218,7 @@
     <br />
     The connection settings are saved in the file %USERPROFILE%\open_teradata_viewer.xml.<br />
     <br />
-    The correct driver is yet installed into the application.
+    The drivers for Teradata, Oracle and MySQL are already included in the application.
     <br />
     The application can connect to basically any type of database that provides a <a
       href="http://en.wikipedia.org/wiki/JDBC_driver">JDBC driver</a>.
@@ -230,7 +230,7 @@
       Disconnect
     </h4>
     Disconnects from the database after performing a rollback.<br />
-    If the changes have to become permanent, commit before disconnect.<br /><br />
+    If the changes have to become permanent, commit before disconnecting.<br /><br />
     <h4>
       <a name="commit" id="commit"></a><img src="images/commit.png" alt="" width="16" height="16" /> Commit
     </h4>
@@ -256,7 +256,11 @@
     <div class="shortcut">
       (Ctrl+O)
     </div><br />
-    Opens one or more files in the editor, each one in a tab of its own. All of them are read in the encoding chosen in the dialog or, if it is left to "Automatic", each one in the encoding of its byte order mark, if it has one; otherwise in UTF-16LE if it clearly is such a file, in UTF-8 if it is valid UTF-8, or else in the encoding of the system. The tab remembers the encoding and writes the text in it when it is saved.<br /><br />
+    Opens one or more files in the editor, each one in a tab of its own. All of them are read in the encoding chosen in
+    the dialog or, if it is left to "Automatic", each one in the encoding of its byte order mark, if it has one;
+    otherwise in UTF-16LE if it clearly is such a file, in UTF-8 if it is valid UTF-8, or else in the encoding of the
+    system. The tab remembers the encoding and writes the text in it when it is saved.<br />
+    Files can also be dragged onto the editor or onto the tabs: see <a href="#tabs">Tabs</a>.<br /><br />
     <h4>
       <a name="filesave" id="filesave"></a><img src="images/filesave.png" alt="" width="16" height="16" /> Save
     </h4>
@@ -284,12 +288,17 @@
     <div class="shortcut">
       (Ctrl+N) (Ctrl+W) (Ctrl+Shift+W) (Ctrl+PageUp / Ctrl+PageDown)
     </div><br />
-    Each editor tab holds its own document, file, syntax style, encoding, line ending, query, and result table. Use
-    Ctrl+N (or the File menu) to open a new tab, Ctrl+W or the middle mouse button to close the current tab,
-    Ctrl+Shift+W to close all tabs, and Ctrl+PageUp / Ctrl+PageDown to switch between tabs. Tabs can be reordered by
-    dragging and have a context menu with commands to close the current, other, or all tabs.<br />
-    Tabs with unsaved modifications are marked with an asterisk (<code>*</code>). You can also pass file paths on the
-    command line to open them in tabs at startup.<br /><br />
+    Each editor tab holds its own document, file, syntax style, encoding, line ending, query and result table. Use
+    Ctrl+N (or the File menu) to open a new tab, Ctrl+W to close the current one and Ctrl+Shift+W to close all of them;
+    a tab can also be closed with its close button or with the middle mouse button.<br />
+    Ctrl+PageUp and Ctrl+PageDown switch between the tabs, which can be reordered by dragging them. Right click a tab to
+    close it, the other tabs or all of them, to open the folder of its file, or to copy the path of the file to the
+    clipboard.<br />
+    Tabs with unsaved modifications are marked with an asterisk (<code>*</code>), and tabs that have the same name are
+    numbered. The tool tip of a tab shows the path of its file, its encoding and its line ending.<br />
+    Files can also be opened by dragging them from the file manager and dropping them on the editor or on the tabs, by
+    copying them there and pasting them into the editor (Ctrl+V), or by passing their paths on the command line at
+    startup. Each one gets a tab of its own, unless it already has one.<br /><br />
     <h4>
       <a name="favorites" id="favorites"></a><img src="images/favorites.png" alt="" width="16" height="16" /> Favorites
     </h4>
@@ -313,14 +322,15 @@
     <img src="images/textarea_clipboard_history.png" alt="" width="239" height="124" /><br /><br />
     Pressing Ctrl+Shift+V will cause the "clipboard history" popup to appear below the current caret position.<br />
     This popup displays the most recent snippets of text added to the clipboard. This allows you to paste any text that
-    was *recently* on the clipboard, not just what's *currently* in the clipboard buffer. This is pretty useful if
+    was <em>recently</em> on the clipboard, not just what's <em>currently</em> in the clipboard buffer. This is pretty
+    useful if
     you're a frequent copy-paster.<br />
     The clipboard history is implemented as a singleton instance of the
     <code>org.fife.ui.rtextarea.ClipboardHistory</code> class. You can access it, but currently the only interesting
     thing you can do is set its maximum size. By default, it only remembers the twelve most recent entries on the
     clipboard that can be interpreted as plain text.<br />
     To indent the XML code in the editor, you can use the "Pretty print" functionality. The "Pretty print (XML only -
-    with line breaks)" menu voice is included in the "XML Tools" sub-menu of the "Edit" menu.<br />
+    with line breaks)" menu item is included in the "XML Tools" sub-menu of the "Edit" menu.<br />
     To convert line endings of the current tab between Windows (CR LF), Unix (LF), and Macintosh (CR), use the
     "EOL Conversion" sub-menu of the "Edit" menu.<br /><br />
     <h4>
@@ -329,7 +339,7 @@
     <div class="shortcut">
       (Alt+up/down arrows)
     </div><br />
-    Alt+up/down arrows moves blocks of lines, not just single lines. Select the text that you want to move and press
+    Alt+up/down arrows move blocks of lines, not just single lines. Select the text that you want to move and press
     Alt+up/down arrows.<br /><br />
     <h4>
       <a name="matchedbracketpopup" id="matchedbracketpopup"></a>Matched Bracket Popup
@@ -342,27 +352,22 @@
     This allows you to quickly see the scope of the block your caret is around, without having to scroll up in the
     editor. If the line containing the matching brace is only whitespace and the curly brace, the line prior to that one
     will be in the tool tip as well (for code written in K&R style, for example).<br />
-    This feature is enabled by default, but can be disabled by unselecting the "Matched Bracket Popup" option of the
+    This feature is enabled by default, but can be disabled by unselecting the "Matched bracket popup" option of the
     "View" menu or by calling <code>textArea.setShowMatchedBracketPopup(false)</code> programmatically.<br /><br />
     <h4>
       How to enable the Spell Checking feature
     </h4>
-    for Linux users:<br />
-    To enable the Spell Checking feature, move the file "english_dic.zip" to the user home directory.<br />
-    Run Open Teradata Viewer and select the Edit > Toggle Spell Checking menu voice.<br /><br />
-    for Windows users:<br />
-    To enable the Spell Checking feature, move the file "english_dic.zip" to the same directory where
-    Open_Teradata_Viewer_x.xx.jar resides.<br />
-    Run Open Teradata Viewer and select the Edit > Toggle Spell Checking menu voice.<br /><br />
+    The spell checker needs the file "english_dic.zip", which comes with Open Teradata Viewer, in the directory the
+    application is started from (usually the one where it is installed).<br />
+    It is active as soon as the file is found, and can be turned off and on again with the "Toggle spell checking" item
+    of the "Edit" menu.<br /><br />
     <h4>
       How to enable the Java auto-completion feature
     </h4>
     With the Java syntax highlighting enabled, you can use the auto-completion feature specially designed for the Java
     language.<br />
-    The JRE zip or jar file, that represents the source code, should be located in the ORACLE JRE's home
-    ${java.home}.<br />
-    ${java.home}/src.jar is the common location on OS X.<br />
-    ${java.home}/src.zip is the common location on Microsoft Windows.<br /><br />
+    The classes of Java are read from the JDK that runs Open Teradata Viewer. To show their documentation too, the
+    source archive of the JDK must be in ${java.home}/lib/src.zip, where a JDK normally puts it.<br /><br />
     <h4>
       <a name="history" id="history"></a><img src="images/back.png" alt="" width="16" height="16" /> History <img
         src="images/next.png" alt="" width="16" height="16" />
@@ -370,7 +375,7 @@
     <div class="shortcut">
       (Alt+Left) (Alt+Right)
     </div><br />
-    Every time a statement is executed, regardless if it is successful, it is saved in the history.<br />
+    Every time a statement is executed, regardless of whether it is successful, it is saved in the history.<br />
     Use the history buttons/shortcuts to browse the previously executed statements.<br />
     The history is not persisted to disk, so the lifetime is as long as the execution of the application.<br /><br />
     <h4>
@@ -496,10 +501,11 @@
     <h4>
       <a name="lookandfeel" id="lookandfeel"></a>Look &amp; Feel
     </h4>
-    The Radiance Look and Feels (33 skins) and, on Windows, Office 2003, Office XP, and Visual Studio 2005
-    (OfficeLnFs) are bundled out of the box and added automatically. You can also define custom third-party Look &amp;
-    Feels in the file "open_teradata_viewer_lookandfeels.xml" located in the user home directory and select your Look
-    &amp; Feel in Open Teradata Viewer. A restart of the application could be necessary.<br /><br />
+    The Radiance Look and Feels (33 skins), Liquid and, on Windows, Office 2003, Office XP and Visual Studio 2005
+    (OfficeLnFs) come with the application and are added automatically.
+    You can also define other third-party Look &amp; Feels in the file "open_teradata_viewer_lookandfeels.xml", located
+    in the user home directory, and select your Look &amp; Feel in Open Teradata Viewer. A restart of the application
+    could be necessary.<br /><br />
     <h4>
       <a name="manual" id="manual"></a>Manual
     </h4>
@@ -525,7 +531,8 @@
     To create a scripted macro, choose &ldquo;New macro...&rdquo; from the &ldquo;Macros&rdquo; menu:<br />
     The name of your macro must be unique among all macros and will be the menu item text. The description field is
     optional. Give the macro a keyboard shortcut (if you want to), select the scripting language you want to use and
-    click OK to begin creating your macro. Rhino works out-of-the-box with Java 6+ JVMs since it comes standard.<br /><br />
+    click OK to begin creating your macro. JavaScript macros work out of the box with Java 11, which includes a
+    JavaScript engine.<br /><br />
     A script template will open in Open Teradata Viewer.<br />
     A rather large comment at the top describes the macro functionality, as well as two pre-defined variables you can
     use to manipulate the running Open Teradata Viewer instance:<br />
