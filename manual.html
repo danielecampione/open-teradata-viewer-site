@@ -43,6 +43,7 @@
       File
     </h4><a href="#filenew"><img src="images/text.png" alt="" width="16" height="16" /> New and Close</a><br />
     <a href="#fileopen"><img src="images/fileopen.png" alt="" width="16" height="16" /> Open</a><br />
+    <a href="#recentfiles">Recent Files</a><br />
     <a href="#filesave"><img src="images/filesave.png" alt="" width="16" height="16" /> Save</a><br />
     <a href="#print">Print</a><br />
     <a href="#exit">Exit</a><br />
@@ -261,6 +262,18 @@
     otherwise in UTF-16LE if it clearly is such a file, in UTF-8 if it is valid UTF-8, or else in the encoding of the
     system. The tab remembers the encoding and writes the text in it when it is saved.<br />
     Files can also be dragged onto the editor or onto the tabs: see <a href="#tabs">Tabs</a>.<br /><br />
+    <h4>
+      <a name="recentfiles" id="recentfiles"></a>Recent Files
+    </h4>
+    <div class="shortcut">
+      (Ctrl+Shift+R)
+    </div><br />
+    "Open Recent..." lists the files that have been opened, and those that a tab has been saved in under a new name,
+    the last one first. While a name is typed in the field at the top, only the files whose name starts in that way are
+    shown; "*" stands for any characters and "?" for one. The up and down arrows move through the list, and Enter or a
+    double click opens the chosen file.<br />
+    The "Recent Files" submenu, at the end of the File menu, lists the last 25 of them. They are still listed when the
+    application is started again; a file that cannot be found at startup is left out until a later start finds it.<br /><br />
     <h4>
       <a name="filesave" id="filesave"></a><img src="images/filesave.png" alt="" width="16" height="16" /> Save
     </h4>
