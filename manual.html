@@ -43,6 +43,7 @@
       File
     </h4><a href="#filenew"><img src="images/text.png" alt="" width="16" height="16" /> New and Close</a><br />
     <a href="#fileopen"><img src="images/fileopen.png" alt="" width="16" height="16" /> Open</a><br />
+    <a href="#newwindow">Open in New Window</a><br />
     <a href="#recentfiles">Recent Files</a><br />
     <a href="#filesave"><img src="images/filesave.png" alt="" width="16" height="16" /> Save</a><br />
     <a href="#print">Print</a><br />
@@ -262,6 +263,18 @@
     otherwise in UTF-16LE if it clearly is such a file, in UTF-8 if it is valid UTF-8, or else in the encoding of the
     system. The tab remembers the encoding and writes the text in it when it is saved.<br />
     Files can also be dragged onto the editor or onto the tabs: see <a href="#tabs">Tabs</a>.<br /><br />
+    <h4>
+      <a name="newwindow" id="newwindow"></a>Open in New Window
+    </h4>
+    <div class="shortcut">
+      (Ctrl+I)
+    </div><br />
+    "Open in new window..." opens another window of the application and, in it, the dialog to choose the files to open.
+    The new window is independent of the one that opened it: it has its own documents, query results and connection to
+    the database, and closing one of the two does not close the other. It does not look for updates or ask about the
+    proxy again, and once the dialog of the files is closed it shows the connection dialog, as at every start. It starts
+    with the recent files and the docked windows of the window that opened it.<br />
+    The <code>--open-in-new-window</code> option of the command line starts the application in the same way.<br /><br />
     <h4>
       <a name="recentfiles" id="recentfiles"></a>Recent Files
     </h4>
